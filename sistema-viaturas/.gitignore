@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.exe
+*.db*
+backend/src/frontend.generated.ts
+*.tsbuildinfo
