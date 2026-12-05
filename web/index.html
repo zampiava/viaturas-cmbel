@@ -18,6 +18,8 @@ p{margin:0 0 14px}.fraco{color:var(--fraco)}
 label{font-size:14px;color:var(--fraco)}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:var(--campo);color:var(--txt);font:inherit;margin:6px 0 14px}
 input:not([type=password]):not([type=datetime-local]),textarea{text-transform:uppercase}
+html{overflow-x:clip}input,select,textarea{min-width:0;max-width:100%}input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;text-align:left}input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+.busca>*,.linha>*,.linha4>*,.filtros>*,.resumo>*,.itens>*,.passos>*,.pedido>*{min-width:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 22%,transparent)}
 button{cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:980px;padding:12px 22px;background:var(--azul);color:#fff;transition:transform .2s,filter .2s}
 button.sec{background:var(--campo);color:var(--txt)}button.mini{padding:6px 13px;font-size:14px;font-weight:500}button.verm{color:var(--verm)}
@@ -133,7 +135,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
-  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
+  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha{display:block}.linha4{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
   .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
