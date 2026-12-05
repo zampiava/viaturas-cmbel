@@ -8,7 +8,7 @@
     const dia = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x; };
     db = {
       seq: 5,
-      viaturas: [['onibus', 'Ônibus', 'onibus', 1], ['ambulancia', 'Ambulância nova', 'ambulancia', 1], ['ambulancia2', 'Ambulância antiga', 'ambulancia', 1, 'img/ambulancia-antiga.jpg'], ['doblo', 'Fiat Doblò', 'doblo', 1],
+      viaturas: [['onibus', 'Ônibus', 'onibus', 1], ['ambulancia', 'Ambulância nova', 'ambulancia', 1], ['ambulancia2', 'Ambulância antiga', 'ambulancia', 1, 'img/ambulancia-antiga.jpg?v=2'], ['doblo', 'Fiat Doblò', 'doblo', 1],
         ['5ton', 'Caminhão 5 Ton', 'caminhao', 1], ['spin', 'Chevrolet Spin', 'van', 1], ['versa', 'Nissan Versa', 'sedan', 0]]
         .map(([id, nome, tipo, disponivel, foto = null]) => ({ id, nome, tipo, placa: '', disponivel, motivo: disponivel ? null : 'Em manutenção (exemplo)', foto })),
       saidas: [

@@ -3,9 +3,10 @@
 # (não apaga docs/sistema, que é a demonstração do sistema-viaturas)
 cd "$(dirname "$0")"
 rm -rf docs/img docs/index.html docs/demo-api.js docs/regras.js && mkdir -p docs && cp -R web/img docs/img
-sed -e 's#/img/#img/#g' -e 's#/regras.js#regras.js#' \
+V=$(date +%s)  # força o celular a baixar fotos e scripts novos
+sed -e "s#\.jpg'#.jpg?v=$V'#g" -e "s#regras.js\"#regras.js?v=$V\"#" -e 's#/img/#img/#g' -e 's#/regras.js#regras.js#' \
     -e 's#<body>#<body><div class="faixa">Demonstração · os dados ficam salvos só neste aparelho</div>#' \
-    -e 's#<script>#<script src="demo-api.js"></script><script>#' \
+    -e "s#<script>#<script src=\"demo-api.js?v=$V\"></script><script>#" \
     web/index.html > docs/index.html
 cp demo-api.js web/regras.js docs/
 touch docs/.nojekyll
