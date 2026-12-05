@@ -11,8 +11,11 @@ globalThis.bancoNovo = (foto) => ({
   viaturas: [['onibus', 'Ônibus', 'onibus', 'onibus onibus-frente'], ['ambulancia', 'Ambulância nova', 'ambulancia', 'ambulancia ambulancia-frente'],
     ['ambulancia2', 'Ambulância antiga', 'ambulancia', 'ambulancia-antiga ambulancia-antiga-frente'], ['doblo', 'Fiat Doblò', 'doblo', 'doblo'],
     ['5ton', 'Caminhão 5 Ton', 'caminhao', '5ton'], ['spin', 'Chevrolet Spin', 'van', 'spin spin-frente'], ['versa', 'Nissan Versa', 'sedan', '']]
-    .map(([id, nome, tipo, f]) => ({ id, nome, tipo, placa: '', disponivel: 1, motivo: null, fotos: f.split(' ').filter(Boolean).map(foto) })),
+    .map(([id, nome, tipo, f]) => ({ id, nome, tipo, placa: '', disponivel: 1, motivo: null, fotos: f.split(' ').filter(Boolean).map(foto), itens: ITENS_TIPICOS[id] || {} })),
 });
+// Características típicas desses modelos (a Fiscalização confere e corrige em Editar viatura).
+const carro = (pessoas) => ({ ar: 1, abs: 1, airbag: 1, portas: 4, pessoas });
+globalThis.ITENS_TIPICOS = { versa: carro(5), spin: carro(7), doblo: carro(5), ambulancia: { ar: 1, abs: 1, airbag: 1 }, ambulancia2: { abs: 1, airbag: 1 } };
 
 const TIPOS = ['onibus', 'ambulancia', 'doblo', 'caminhao', 'van', 'sedan'];
 const LIVRES = ['/api/cadastro', '/api/entrar', '/api/admin-entrar', '/api/sair'];
@@ -136,11 +139,13 @@ globalThis.rotaApi = (db, r, b, h, x) => {
   if (r === 'POST /api/saida-excluir') { db.saidas = db.saidas.filter((o) => o.id !== Number(b.id)); return ok(); }
 
   // Viaturas
+  const itens = (o = {}) => { const n = (k) => Math.min(99, Math.max(0, parseInt(o[k], 10) || 0));
+    return { ar: o.ar ? 1 : 0, abs: o.abs ? 1 : 0, airbag: o.airbag ? 1 : 0, cambio: ['Manual', 'Automático'].includes(o.cambio) ? o.cambio : '', malas: n('malas'), portas: n('portas'), pessoas: n('pessoas') }; };
   if (r === 'POST /api/viatura') {
     const nome = txt(b.nome, 60), disp = b.disponivel ? 1 : 0, motivo = txt(b.motivo);
     if (!nome || !TIPOS.includes(b.tipo)) return erro(400, 'Informe o nome da viatura.');
     if (!disp && !motivo) return erro(400, 'Informe o motivo da indisponibilidade.');
-    const v = { id: b.id || `vt${agora.toString(36)}`, nome, tipo: b.tipo, placa: txt(b.placa, 12), disponivel: disp, motivo: disp ? null : motivo, fotos: x.fotos(b.fotos) };
+    const v = { id: b.id || `vt${agora.toString(36)}`, nome, tipo: b.tipo, placa: txt(b.placa, 12), disponivel: disp, motivo: disp ? null : motivo, fotos: x.fotos(b.fotos), itens: itens(b.itens) };
     const i = db.viaturas.findIndex((o) => o.id === v.id); i >= 0 ? (db.viaturas[i] = v) : db.viaturas.push(v);
     return ok();
   }

@@ -4,7 +4,7 @@
   const K = 'viaturas-demo-v5';
   let db; try { db = JSON.parse(localStorage.getItem(K)); } catch {}
   if (!db?.saidas) {
-    db = bancoNovo((n) => `img/${n}.jpg?v=1796475956`);
+    db = bancoNovo((n) => `img/${n}.jpg?v=1796476288`);
     const dia = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x; };
     const agora = new Date(); agora.setMinutes(0, 0, 0); const t = +agora, H = 36e5;
     Object.assign(db.viaturas.find((v) => v.id === 'versa'), { disponivel: 0, motivo: 'Em manutenção (exemplo)' });
@@ -21,6 +21,7 @@
     ];
     db.seq = 4; db.useq = 4;
   }
+  db.viaturas.forEach((v) => { v.itens ??= ITENS_TIPICOS[v.id] || {}; }); // quem já usava a demonstração ganha as características
   const ctx = () => ({ agora: Date.now(), hash: (s) => String(s ?? ''), confere: (s, h) => String(s ?? '') === h,
     novoToken: () => Math.random().toString(36).slice(2) + Date.now().toString(36), fotos: (l) => (Array.isArray(l) ? l : []).slice(0, 12) });
 

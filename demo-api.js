@@ -21,6 +21,7 @@
     ];
     db.seq = 4; db.useq = 4;
   }
+  db.viaturas.forEach((v) => { v.itens ??= ITENS_TIPICOS[v.id] || {}; }); // quem já usava a demonstração ganha as características
   const ctx = () => ({ agora: Date.now(), hash: (s) => String(s ?? ''), confere: (s, h) => String(s ?? '') === h,
     novoToken: () => Math.random().toString(36).slice(2) + Date.now().toString(36), fotos: (l) => (Array.isArray(l) ? l : []).slice(0, 12) });
 

@@ -105,6 +105,10 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .trilho .st{justify-content:center}.trilho .acao{width:100%;margin-top:6px;visibility:hidden}.trilho .vt.frente .acao{visibility:visible}.trilho .link{text-decoration:underline;color:#0d3b22}
 .frota .seta{z-index:2;top:200px;background:var(--azul)}.frota .seta.esq{left:10px}.frota .seta.dir{right:10px}
 .pontos{display:flex;justify-content:center;gap:6px;margin:-6px 0 10px}.pontos i{width:7px;height:7px;border-radius:50%;background:var(--borda)}.pontos i.on{background:var(--azul);width:18px;border-radius:99px}
+/* Características com ícones */
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0 4px;text-align:left;font-size:14px;width:100%}
+.itens span{display:flex;align-items:center;gap:8px}.itens svg{width:22px;height:22px;flex:none;color:var(--azul)}.trilho .itens{font-size:13px;color:#333}.trilho .itens svg{color:#0a7a3d}
+.marcas{display:flex;flex-wrap:wrap;gap:0 18px}.linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 /* Ficha da viatura: aparece na tela e sai igual na impressão / PDF */
 .ficha{background:#fff;color:#000;border-radius:6px;padding:28px 32px;box-shadow:var(--sombra);max-width:800px;margin:0 auto;font-size:14px;line-height:1.35}
 .ficha .cab{display:grid;grid-template-columns:64px 1fr 120px;gap:14px;align-items:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px}
@@ -121,7 +125,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
-  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho{padding:10px calc(50% - 135px) 20px}.trilho .vt{flex-basis:260px}.trilho .palco{height:170px}.frota .seta{top:180px}.frota .seta.esq{left:4px}.frota .seta.dir{right:4px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
+  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.frota{margin:0 -14px}.trilho{padding:10px calc(50% - 135px) 20px}.trilho .vt{flex-basis:260px}.trilho .palco{height:170px}.frota .seta{top:180px}.frota .seta.esq{left:4px}.frota .seta.dir{right:4px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
   .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
@@ -158,6 +162,17 @@ const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILI
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
 const fotosDe = (v) => v?.fotos?.length ? v.fotos : [`/img/${(TIPOS[v?.tipo] || TIPOS.sedan)[1]}`];
 const fotoSrc = (v) => esc(fotosDe(v)[0]);
+// Características da viatura com ícones (a Fiscalização marca em Editar viatura)
+const ICO = { ar: '<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>', abs: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M21 12h-3"/>',
+  airbag: '<circle cx="8" cy="5" r="2.5"/><path d="M8 8v6l4 6M8 11l5-2"/><circle cx="16" cy="9" r="4"/>', cambio: '<circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><path d="M5 6.5v11M12 6.5v11M19 6.5V12H5"/>',
+  malas: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/><circle cx="12" cy="13.5" r="2"/>', portas: '<path d="M4 21V9l6-6h10v18z"/><path d="M4 11h16M16 15h2"/>',
+  pessoas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.6 3.5 2.7 3.5 5.7"/>' };
+const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+function itens(v) {
+  const i = v.itens || {}, l = [i.ar && ['ar', 'Ar condicionado'], i.abs && ['abs', 'Freio ABS'], i.airbag && ['airbag', 'Airbag'], i.cambio && ['cambio', `Câmbio ${i.cambio.toLowerCase()}`],
+    i.malas && ['malas', `${i.malas} ${i.malas > 1 ? 'malas' : 'mala'}`], i.portas && ['portas', `${i.portas} portas`], i.pessoas && ['pessoas', `${i.pessoas} pessoas`]].filter(Boolean);
+  return l.length ? `<div class="itens">${l.map(([k, t]) => `<span>${ico(k)}${t}</span>`).join('')}</div>` : '';
+}
 const cor = (c) => `var(--${c === 'livre' ? 'verde' : c === 'agend' ? 'laranja' : c === 'aprov' ? 'info' : c ? 'verm' : 'fraco'})`;
 let busca = null, semSenhaAdm = false, dados = null, aba = 'garagem', sub = 'pedidos', modo = 'entrar', rascunho = {}, ultimoPend = null;
 const adm = () => !!dados?.admin, eu = () => dados?.eu;
@@ -311,7 +326,7 @@ function cartoes(lista, nova, carrossel) { // admin: editar; usuário: pedir. Fo
     <div class="palco"><img src="${fotoSrc(v)}" alt="" onclick="${carrossel ? `centro(this)||detalhe('${v.id}')` : `detalhe('${v.id}')`}"></div>
     ${carrossel && fotosDe(v).length > 1 ? `<div class="fpts">${fotosDe(v).map((f, i) => `<i class="${i ? '' : 'on'}" onclick="verFoto(this,'${esc(f)}')"></i>`).join('')}</div>` : ''}
     <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${s.s && s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}
-    <div class="acao">${adm() ? `<button class="grande" onclick="editarViatura('${v.id}')">Editar viatura</button>`
+    ${carrossel ? itens(v) : ''}<div class="acao">${adm() ? `<button class="grande" onclick="editarViatura('${v.id}')">Editar viatura</button>`
       : v.disponivel && s.cls !== 'ocupada' ? `<button class="grande" onclick="formSaida('${v.id}')">Sair com esta viatura</button>` : ''}
     <button class="link" onclick="detalhe('${v.id}')">Ver detalhes</button></div></div>`).join('')}${nova || ''}`;
   return carrossel ? `<div class="frota"><button type="button" class="seta esq" onclick="girar(-1)" aria-label="Viatura anterior">‹</button>
@@ -361,7 +376,7 @@ function garagem() {
 function detalhe(id) {
   const v = vtDe(id), s = situacao(v), ab = abertas(id);
   dlg.innerHTML = `${galeria(v)}<h1 style="margin:8px 0 2px">${esc(v.nome)}</h1>${v.placa ? `<div class="fraco">${esc(v.placa)}</div>` : ''}
-    <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>
+    <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${itens(v)}
     ${ab.length ? `<h2>Já reservada nestes horários</h2>${ab.map((x) => { const [t, c] = estado(x);
       return `<div class="res"><span>${fmt(x.saida)} até ${fmt(x.previsao)}<br><small class="fraco">${esc(x.destino)}</small></span><span class="chip" style="--c:${cor(c)}">${t}</span></div>`; }).join('')}` : ''}
     <div class="acoes">${adm() ? `<button class="sec" onclick="editarViatura('${id}')">Editar viatura</button>` : '<span></span>'}
@@ -663,7 +678,11 @@ function editarViatura(id) {
     <h2>Dados</h2><label>Nome da viatura</label><input name="nome" value="${esc(v.nome || '')}" placeholder="Ex.: Ambulância 2" required>
     <div class="linha"><div><label>Categoria</label><select name="tipo">${Object.entries(TIPOS).map(([k, [n]]) => `<option value="${k}" ${k === v.tipo ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div><label>Placa / EB</label><input name="placa" value="${esc(v.placa || '')}"></div></div>
-    <label class="chave"><input type="checkbox" name="disponivel" ${v.disponivel ? 'checked' : ''}> Disponível para pedidos</label>
+    <h2>Características</h2><div class="marcas">${[['ar', 'Ar condicionado'], ['abs', 'Freio ABS'], ['airbag', 'Airbag']].map(([k, t]) =>
+      `<label class="chave"><input type="checkbox" name="i_${k}" ${v.itens?.[k] ? 'checked' : ''}> ${t}</label>`).join('')}</div>
+    <div class="linha4"><div><label>Câmbio</label><select name="i_cambio">${['', 'Manual', 'Automático'].map((c) => `<option value="${c}" ${c === (v.itens?.cambio || '') ? 'selected' : ''}>${c || '—'}</option>`).join('')}</select></div>
+      ${[['malas', 'Malas'], ['portas', 'Portas'], ['pessoas', 'Pessoas']].map(([k, t]) => `<div><label>${t}</label><input type="number" min="0" max="99" name="i_${k}" value="${v.itens?.[k] || ''}"></div>`).join('')}</div>
+    <h2>Situação</h2><label class="chave"><input type="checkbox" name="disponivel" ${v.disponivel ? 'checked' : ''}> Disponível para pedidos</label>
     <div id="mot"><label>Por que está parada?</label><input name="motivo" value="${esc(v.motivo || '')}" placeholder="Ex.: Em manutenção, troca de pneus"></div>
     <p class="erro" id="em"></p>
     ${id ? `<div class="botoes"><button type="button" class="sec" onclick="detalhe('${id}')">Ver reservas</button><button type="button" class="sec verm" id="exc">Excluir viatura</button></div>` : ''}
@@ -681,7 +700,8 @@ function editarViatura(id) {
     f.arq.value = ''; desenhar(); };
   if (id) $('#exc').onclick = async () => { if (await confirmar(`Tem certeza que quer excluir ${v.nome}? Ela sai da garagem, mas as saídas dela continuam no histórico.`, 'Sim, excluir', 'Não')) acao('/api/viatura-excluir', { id }); };
   f.onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f)), b = f.querySelector('button:not([type])'); delete d.arq; b.disabled = true;
-    try { await api('/api/viatura', { ...d, id: id || '', disponivel: f.disponivel.checked, fotos }); await carregar(); dlg.close(); tela(false); }
+    const it = Object.fromEntries(Object.keys(d).filter((k) => k.startsWith('i_')).map((k) => [k.slice(2), d[k]]));
+    try { await api('/api/viatura', { ...d, id: id || '', disponivel: f.disponivel.checked, fotos, itens: it }); await carregar(); dlg.close(); tela(false); }
     catch (e) { $('#em').textContent = e.message; }
     b.disabled = false; };
   dlg.open || dlg.showModal();
