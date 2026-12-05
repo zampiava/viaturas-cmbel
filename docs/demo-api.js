@@ -4,7 +4,7 @@
   const K = 'viaturas-demo-v5';
   let db; try { db = JSON.parse(localStorage.getItem(K)); } catch {}
   if (!db?.saidas) {
-    db = bancoNovo((n) => `img/${n}.jpg?v=1796471891`);
+    db = bancoNovo((n) => `img/${n}.jpg?v=1796472144`);
     const dia = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x; };
     const agora = new Date(); agora.setMinutes(0, 0, 0); const t = +agora, H = 36e5;
     Object.assign(db.viaturas.find((v) => v.id === 'versa'), { disponivel: 0, motivo: 'Em manutenção (exemplo)' });

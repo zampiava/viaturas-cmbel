@@ -288,7 +288,7 @@ function cartoes(lista, clique, nova) {
 const ordem = ([v, s]) => !v.disponivel ? 3 : s.cls === 'missao' ? 1 : s.cls === 'agend' ? 2 : 0;
 function garagem() {
   const sits = ativas().map((v) => [v, situacao(v)]).sort((a, b) => ordem(a) - ordem(b)), conta = (f) => sits.filter(f).length;
-  return `${eu() ? dica('garagem', '<b>Para pedir uma viatura:</b> toque nela e depois em <b>Pedir esta viatura</b>. A Fiscalização aprova e você acompanha em <b>Meus pedidos</b>.') : ''}
+  return `${eu() ? dica('garagem', '<b>Para pedir uma viatura:</b> toque nela e depois em <b>Sair com esta viatura</b>. A Fiscalização aprova e você acompanha em <b>Meus pedidos</b>.') : ''}
   <div class="topo"><div><h1>Viaturas</h1><span class="fraco">${adm() ? 'Toque numa viatura para ver ou editar.' : 'Toque numa viatura para ver as fotos e pedir.'}</span></div>
     ${adm() ? '<button onclick="formSaida()">Registrar saída</button>' : eu() ? '<button onclick="formSaida()">Pedir viatura</button>' : ''}</div>
   <div class="resumo"><div><b style="color:var(--verde)">${conta(([v, s]) => v.disponivel && s.cls !== 'missao')}</b><span>Disponíveis</span></div>
@@ -304,7 +304,7 @@ function detalhe(id) {
     ${ab.length ? `<h2>Já reservada nestes horários</h2>${ab.map((x) => { const [t, c] = estado(x);
       return `<div class="res"><span>${fmt(x.saida)} até ${fmt(x.previsao)}<br><small class="fraco">${esc(x.destino)}</small></span><span class="chip" style="--c:${cor(c)}">${t}</span></div>`; }).join('')}` : ''}
     <div class="acoes">${adm() ? `<button class="sec" onclick="editarViatura('${id}')">Editar viatura</button>` : '<span></span>'}
-      <span><button class="sec" onclick="dlg.close()">Fechar</button>${v.disponivel ? `<button onclick="formSaida('${id}')">${adm() ? 'Registrar saída' : 'Pedir esta viatura'}</button>` : ''}</span></div>`;
+      <span><button class="sec" onclick="dlg.close()">Fechar</button>${v.disponivel ? `<button onclick="formSaida('${id}')">${adm() ? 'Registrar saída' : 'Sair com esta viatura'}</button>` : ''}</span></div>`;
   dlg.open || dlg.showModal();
 }
 
@@ -336,7 +336,7 @@ function formSaida(vt = '', id) {
     ${comRetorno ? `<h2>Retorno</h2><div class="linha"><div><label>Data e hora do retorno</label><input type="datetime-local" name="retorno"></div>
       <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric"></div></div><label>Alterações</label><textarea name="obs_retorno" rows="2"></textarea>` : ''}
     <p class="erro" id="e"></p>
-    <div class="acoes"><button type="button" class="sec" onclick="tela()">Cancelar</button><button>${id ? 'Salvar' : adm() ? 'Registrar saída e gerar ficha' : 'Enviar pedido'}</button></div></form></div>`;
+    <div class="acoes"><button type="button" class="sec" onclick="tela()">Cancelar</button><button>${id ? 'Salvar' : adm() ? 'Registrar saída e gerar ficha' : 'Pedir a viatura'}</button></div></form></div>`;
   const f = $('#f');
   for (const k of ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida', 'km_retorno', 'obs_retorno']) if (f.elements[k]) f.elements[k].value = s[k] || '';
   f.saida.value = horaIso(s.saida); f.previsao.value = horaIso(prev);
