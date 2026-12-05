@@ -19,9 +19,9 @@ CREATE TABLE IF NOT EXISTS saidas (id INTEGER PRIMARY KEY AUTOINCREMENT, viatura
 `);
 for (const col of ['disponivel INTEGER DEFAULT 1', 'motivo TEXT', 'foto TEXT']) try { db.exec(`ALTER TABLE viaturas ADD COLUMN ${col}`); } catch {}
 // Frota inicial (ajustável pela tela de cada viatura).
-for (const [id, nome, tipo] of [['onibus', 'Ônibus', 'onibus'], ['ambulancia', 'Ambulância', 'ambulancia'], ['doblo', 'Fiat Doblò', 'doblo'],
-  ['cmt', 'Viatura do Cmt', 'sedan'], ['5ton', 'Caminhão 5 Ton', 'caminhao'], ['spin', 'Chevrolet Spin', 'van'], ['versa', 'Nissan Versa', 'sedan']])
-  db.prepare('INSERT OR IGNORE INTO viaturas (id, nome, tipo, placa, disponivel) VALUES (?,?,?,?,1)').run(id, nome, tipo, '');
+for (const [id, nome, tipo, foto = null] of [['onibus', 'Ônibus', 'onibus'], ['ambulancia', 'Ambulância nova', 'ambulancia'], ['ambulancia2', 'Ambulância antiga', 'ambulancia', '/img/ambulancia-antiga.jpg'], ['doblo', 'Fiat Doblò', 'doblo'],
+  ['5ton', 'Caminhão 5 Ton', 'caminhao'], ['spin', 'Chevrolet Spin', 'van'], ['versa', 'Nissan Versa', 'sedan']])
+  db.prepare('INSERT OR IGNORE INTO viaturas (id, nome, tipo, placa, disponivel, foto) VALUES (?,?,?,?,1,?)').run(id, nome, tipo, '', foto);
 const TIPOS = ['onibus', 'ambulancia', 'doblo', 'caminhao', 'van', 'sedan'];
 const todas = () => db.prepare('SELECT * FROM saidas ORDER BY saida DESC').all();
 const viatura = (id) => db.prepare('SELECT * FROM viaturas WHERE id=?').get(id);
@@ -63,7 +63,7 @@ async function api(req, res, rota) {
     const nome = String(body.nome || '').trim().slice(0, 60), tipo = String(body.tipo), disp = body.disponivel ? 1 : 0, motivo = String(body.motivo || '').trim().slice(0, 200);
     if (!nome || !TIPOS.includes(tipo)) return json(400, { erro: 'Informe o nome da viatura.' });
     if (!disp && !motivo) return json(400, { erro: 'Informe o motivo da indisponibilidade.' });
-    const foto = typeof body.foto === 'string' && body.foto.length < 1e6 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(body.foto) ? body.foto : null;
+    const foto = typeof body.foto === 'string' && body.foto.length < 1e6 && /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|\/img\/[\w-]+\.jpg)$/.test(body.foto) ? body.foto : null;
     db.prepare(`INSERT INTO viaturas (id, nome, tipo, placa, disponivel, motivo, foto) VALUES (?,?,?,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET nome=excluded.nome, tipo=excluded.tipo, placa=excluded.placa, disponivel=excluded.disponivel, motivo=excluded.motivo, foto=excluded.foto`)
       .run(body.id || `vt${agora.toString(36)}`, nome, tipo, String(body.placa || '').trim().slice(0, 12), disp, disp ? null : motivo, foto);

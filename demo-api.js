@@ -1,16 +1,16 @@
 // Versão de DEMONSTRAÇÃO (GitHub Pages): imita o servidor dentro do navegador.
 // ponytail: dados só neste aparelho (localStorage); para uso real, rode o server.js na intranet.
 (() => {
-  const H = 36e5, K = 'viaturas-demo-v2';
+  const H = 36e5, K = 'viaturas-demo-v3';
   let db; try { db = JSON.parse(localStorage.getItem(K)); } catch {}
   if (!db?.saidas) {
     const agora = new Date(); agora.setMinutes(0, 0, 0); const t = +agora;
     const dia = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x; };
     db = {
       seq: 5,
-      viaturas: [['onibus', 'Ônibus', 'onibus', 1], ['ambulancia', 'Ambulância', 'ambulancia', 1], ['doblo', 'Fiat Doblò', 'doblo', 1],
-        ['cmt', 'Viatura do Cmt', 'sedan', 1], ['5ton', 'Caminhão 5 Ton', 'caminhao', 1], ['spin', 'Chevrolet Spin', 'van', 1], ['versa', 'Nissan Versa', 'sedan', 0]]
-        .map(([id, nome, tipo, disponivel]) => ({ id, nome, tipo, placa: '', disponivel, motivo: disponivel ? null : 'Em manutenção (exemplo)', foto: null })),
+      viaturas: [['onibus', 'Ônibus', 'onibus', 1], ['ambulancia', 'Ambulância nova', 'ambulancia', 1], ['ambulancia2', 'Ambulância antiga', 'ambulancia', 1, 'img/ambulancia-antiga.jpg'], ['doblo', 'Fiat Doblò', 'doblo', 1],
+        ['5ton', 'Caminhão 5 Ton', 'caminhao', 1], ['spin', 'Chevrolet Spin', 'van', 1], ['versa', 'Nissan Versa', 'sedan', 0]]
+        .map(([id, nome, tipo, disponivel, foto = null]) => ({ id, nome, tipo, placa: '', disponivel, motivo: disponivel ? null : 'Em manutenção (exemplo)', foto })),
       saidas: [
         { id: 1, viatura: '5ton', solicitante: '2º Ten EXEMPLO', secao: 'Aprovisionamento', motorista: 'Cb EXEMPLO', motorista_idt: '0000000000', apresentacao: 'Porta lateral do rancho',
           saida: dia(-3, 6), previsao: dia(-3, 12), destino: '2º BIS', missao: 'Transporte de material do rancho (exemplo)', obs: '', km_saida: '10200', retorno: dia(-3, 11), km_retorno: '10236', obs_retorno: 'Sem alterações', criado: dia(-4, 9) },
