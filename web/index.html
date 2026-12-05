@@ -18,7 +18,7 @@ p{margin:0 0 14px}.fraco{color:var(--fraco)}
 label{font-size:14px;color:var(--fraco)}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:var(--campo);color:var(--txt);font:inherit;margin:6px 0 14px}
 input:not([type=password]):not([type=datetime-local]),textarea{text-transform:uppercase}
-html{overflow-x:clip}input,select,textarea{min-width:0;max-width:100%}input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;text-align:left}input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+html{overflow-x:clip}input,select,textarea{min-width:0;max-width:100%}input[type=datetime-local],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 .busca>*,.linha>*,.linha4>*,.filtros>*,.resumo>*,.itens>*,.passos>*,.pedido>*{min-width:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 22%,transparent)}
 button{cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:980px;padding:12px 22px;background:var(--azul);color:#fff;transition:transform .2s,filter .2s}
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px 8px;
 th{color:var(--fraco);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .quadro tbody tr{cursor:pointer}.quadro tbody tr:hover{background:var(--campo)}
 .chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;color:var(--c,var(--fraco));background:color-mix(in srgb,var(--c,var(--fraco)) 13%,transparent)}
-.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}.filtros input,.filtros select{margin:4px 0 12px}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end}.filtros input,.filtros select{margin:4px 0 12px}
 footer{text-align:center;padding:0 16px 28px}footer button{background:none;color:var(--fraco);font-size:12px;font-weight:400;padding:4px 8px}
 .faixa{text-align:center;font-size:12px;color:var(--fraco);background:var(--campo);padding:6px 12px}
 /* Contas, engrenagem, dicas, pedidos */
@@ -99,6 +99,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .chips button{background:var(--painel);color:var(--txt);border:1px solid var(--borda);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:none}
 .chips button.on{background:var(--eb);border-color:var(--eb);color:#fff}
+@media(prefers-color-scheme:dark){.chips button.on{background:var(--azul);border-color:var(--azul);color:#04140b}}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
 .passos div{background:var(--painel);border-radius:16px;padding:14px 16px;box-shadow:var(--sombra)}
 .passos b{display:block;font-size:15px;margin-bottom:2px}
@@ -136,7 +137,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
   .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha{display:block}.linha4{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
-  .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
+  .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child,.filtros>:nth-child(2){grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
 </style>
@@ -563,7 +564,7 @@ function historico() {
     <button class="sec" onclick="print()">Imprimir lista</button></div>
   <div class="filtros noprint"><input id="q" placeholder="Buscar motorista, destino, missão, quem pediu…" oninput="filtrar()">
     <select id="fv" onchange="filtrar()"><option value="">Todas as viaturas</option>${dados.viaturas.map((v) => `<option value="${v.id}">${esc(nomeVt(v.id))}</option>`).join('')}</select>
-    <input type="date" id="de" onchange="filtrar()" title="De"><input type="date" id="ate" onchange="filtrar()" title="Até"></div>
+    <div><label>De</label><input type="date" id="de" onchange="filtrar()"></div><div><label>Até</label><input type="date" id="ate" onchange="filtrar()"></div></div>
   <div class="quadro"><table><thead><tr><th>Nº</th><th>Viatura</th><th>Motorista</th><th>Destino / missão</th><th>Saída</th><th>Retorno</th><th>Km rodados</th><th>Situação</th></tr></thead><tbody id="lista"></tbody></table></div>`;
 }
 const sem = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
