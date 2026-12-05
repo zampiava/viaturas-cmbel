@@ -19,17 +19,15 @@ label{font-size:14px;color:var(--fraco)}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:var(--campo);color:var(--txt);font:inherit;margin:6px 0 14px}
 input:not([type=password]):not([type=datetime-local]),textarea{text-transform:uppercase}
 html{overflow-x:clip}input,select,textarea{min-width:0;max-width:100%}input[type=datetime-local],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-height:48px;text-align:left}input::-webkit-date-and-time-value{text-align:left}
-.busca>*,.linha>*,.linha4>*,.filtros>*,.resumo>*,.itens>*,.passos>*,.pedido>*{min-width:0}
+.busca>*,.linha>*,.linha4>*,.filtros>*,.itens>*,.passos>*,.pedido>*{min-width:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 22%,transparent)}
-button{cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:980px;padding:12px 22px;background:var(--azul);color:#fff;transition:transform .2s,filter .2s}
+button{cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:980px;padding:12px 22px;background:var(--azul);color:#fff;}
 button.sec{background:var(--campo);color:var(--txt)}button.mini{padding:6px 13px;font-size:14px;font-weight:500}button.verm{color:var(--verm)}
-button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover{filter:brightness(1.08)}button:not(:disabled):active{transform:scale(.95)}
+button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover{filter:brightness(1.08)}
 .erro{color:var(--verm);font-size:15px;margin:0 0 12px}.erro:not(:empty){background:color-mix(in srgb,var(--verm) 10%,transparent);padding:10px 14px;border-radius:12px}
 .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .abas{display:flex;gap:2px;background:var(--campo);padding:3px;border-radius:12px;margin:0 auto 24px;max-width:480px}
 .abas button{flex:1;padding:7px 10px;border-radius:9px;font-size:15px;font-weight:500;background:var(--painel);color:var(--txt);box-shadow:0 1px 4px #00000026}.abas button.sec{background:none;box-shadow:none}
-.resumo{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.resumo div{flex:1;min-width:120px;background:var(--painel);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra)}
-.resumo b{display:block;font-size:26px;line-height:1.1}.resumo span{font-size:13px;color:var(--fraco)}
 .garagem{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .vt{position:relative;background:var(--painel);border:1px solid color-mix(in srgb,var(--azul) 45%,transparent);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .foto{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:12px;background:var(--campo)}
@@ -72,7 +70,7 @@ footer{text-align:center;padding:0 16px 28px}footer button{background:none;color
 .menu summary span:last-child{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menu>div{position:absolute;left:0;top:48px;min-width:220px;background:var(--painel);border-radius:16px;box-shadow:0 12px 40px #00000033;padding:6px;display:grid;gap:2px}
 .menu>div button{background:none;color:var(--txt);text-align:left;border-radius:10px;padding:12px 14px;font-weight:500}.menu>div button:hover{background:var(--campo);filter:none}.menu>div .verm{color:var(--verm)}
-.dica{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--azul) 10%,var(--painel));border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.dica{display:flex;gap:12px;align-items:flex-start;background:var(--painel);border:1px solid var(--borda);border-left:3px solid var(--azul);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:15px}
 .dica>div{flex:1}.dica>button:last-child{background:none;color:var(--fraco);padding:0 4px;font-size:22px;line-height:1}.dica>button.mini{background:var(--azul);color:#fff;font-size:14px;line-height:1.4;padding:6px 13px}
 .entrar{max-width:440px;margin:0 auto}.logo{text-align:center;margin:8px 0 20px}.logo img{height:84px}.logo h1{margin-top:8px}
 .entrar .abas{margin-bottom:20px}.centro{text-align:center;margin:16px 0 0;font-size:15px}
@@ -82,11 +80,13 @@ footer{text-align:center;padding:0 16px 28px}footer button{background:none;color
 button.grande{width:100%;padding:15px;font-size:17px;margin-top:4px}button.sec.grande{margin-top:10px}
 button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .estreito{max-width:720px;margin-left:auto;margin-right:auto}.lado{display:flex;gap:8px;flex-wrap:wrap}
-.resumo button{flex:1;min-width:120px;background:var(--painel);color:var(--txt);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra);text-align:left;font-weight:400}
+
 .pedido{display:grid;grid-template-columns:110px 1fr;gap:14px;background:var(--painel);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:var(--sombra);font-size:15px}
 .pedido>img{width:110px;height:80px;object-fit:cover;border-radius:12px;background:var(--campo)}
 .lin1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
 .botoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.botoes button{padding:10px 12px;font-size:15px}
+.res{background:var(--painel);border:1px solid var(--borda);border-radius:12px;margin-bottom:18px}.res div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--borda);font-size:15px}.res div:last-child{border-bottom:0}.res b{font-variant-numeric:tabular-nums}
+.adm .pedido{grid-template-columns:1fr}.adm .pedido>img{display:none}
 .vazio{text-align:center;color:var(--fraco);background:var(--painel);border-radius:18px;padding:22px;margin-bottom:12px;box-shadow:var(--sombra)}
 .res{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--campo);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:15px}
 .lista{padding:6px 10px}.pessoa{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:none;color:var(--txt);font-weight:400;text-align:left;border-radius:12px;padding:12px 10px;border-bottom:1px solid var(--borda)}
@@ -132,7 +132,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .ficha .assin{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px;margin-top:44px;text-align:center;font-size:12px}.ficha .assin div{border-top:1px solid #000;padding-top:4px}
 .ficha .rodape{margin-top:18px;font-size:11px;color:#444;text-align:center}
 @media(max-width:640px){h1{font-size:24px}main{padding:16px 14px 32px}header{padding:8px 14px}.marca b{font-size:15px}.marca img{height:28px}.menu summary{padding:3px}.menu summary span:last-child{display:none}
-  .card{padding:18px;border-radius:18px}.garagem{grid-template-columns:1fr}.resumo{display:grid;grid-template-columns:1fr 1fr}.resumo>*{min-width:0}
+  .card{padding:18px;border-radius:18px}.garagem{grid-template-columns:1fr}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
@@ -148,8 +148,8 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796481780"></script>
-<script src="rotas.js?v=1796481780"></script><script src="demo-api.js?v=1796481780"></script><script>
+<script src="regras.js?v=1796482129"></script>
+<script src="rotas.js?v=1796482129"></script><script src="demo-api.js?v=1796482129"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -166,8 +166,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796481780'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796481780'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796481780'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796481780'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796481780'], sedan: ['Sedã', 'versa.jpg?v=1796481780'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796482129'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796482129'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796482129'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796482129'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796482129'], sedan: ['Sedã', 'versa.jpg?v=1796482129'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
@@ -185,7 +185,7 @@ function itens(v) {
   return l.length ? `<div class="itens">${l.map(([k, t]) => `<span>${ico(k)}${t}</span>`).join('')}</div>` : '';
 }
 const cor = (c) => `var(--${c === 'livre' ? 'verde' : c === 'agend' ? 'laranja' : c === 'aprov' ? 'info' : c ? 'verm' : 'fraco'})`;
-let busca = null, semSenhaAdm = false, dados = null, aba = 'garagem', sub = 'pedidos', modo = 'entrar', rascunho = {}, ultimoPend = null;
+let busca = null, semSenhaAdm = false, dados = null, aba = 'garagem', sub = 'pedidos', modo = 'entrar', rascunho = {};
 let filtroTipo = '', soLivres = false; // filtros da garagem, estilo Localiza
 const adm = () => !!dados?.admin, eu = () => dados?.eu;
 const ativas = () => dados.viaturas.filter((v) => !v.excluida);
@@ -205,12 +205,11 @@ const novidades = () => meus().filter((s) => s.decidido > +lido(`visto-${eu().id
 async function carregar() {
   try { dados = await api('/api/dados'); } catch (e) { if (!e.login) throw e; dados = null; semSenhaAdm = !e.temSenhaAdm; }
   if (adk && dados && !dados.admin) { adk = ''; guarda('adm', ''); }
-  if (dados?.admin && ultimoPend === null) ultimoPend = pendentes().length;
 }
 async function iniciar() { await carregar(); tela(); }
 
 // Dicas: aparecem até a pessoa fechar. No perfil dá para mostrar de novo.
-const dica = (id, html) => lido(`dica-${id}`) ? '' : `<div class="dica"><span>💡</span><div>${html}</div><button type="button" aria-label="Fechar dica" onclick="guarda('dica-${id}','1');this.parentNode.remove()">×</button></div>`;
+const dica = (id, html) => lido(`dica-${id}`) ? '' : `<div class="dica"><div>${html}</div><button type="button" aria-label="Fechar dica" onclick="guarda('dica-${id}','1');this.parentNode.remove()">×</button></div>`;
 
 function cabecalho() {
   const n = adm() ? pendentes().length + avisos().length : 0;
@@ -326,7 +325,7 @@ function estado(s) {
   if (s.retorno) return ['Concluído', 'livre'];
   if (s.status === 'pendente') return ['Em aprovação', 'agend'];
   if (s.saida > dados.agora) return ['Aprovado', 'aprov'];
-  return s.previsao < dados.agora ? ['Atrasado', 'missao'] : ['Em missão', 'missao'];
+  return s.previsao < dados.agora ? ['Atrasado', 'missao'] : ['Em missão', 'aprov'];
 }
 const abertas = (id) => dados.saidas.filter((s) => s.viatura === id && !s.cancelado && !s.retorno).sort((a, b) => a.saida - b.saida);
 function situacao(v) {
@@ -383,7 +382,7 @@ function garagem() {
   const sits = ativas().map((v) => [v, busca ? livreEm(v) : situacao(v)]).sort((a, b) => ordem(a) - ordem(b)), conta = (f) => sits.filter(f).length;
   const lista = sits.filter(([v, s]) => (!filtroTipo || v.tipo === filtroTipo) && (!soLivres || (v.disponivel && !['missao', 'ocupada', ''].includes(s.cls))));
   const a = busca?.a ?? Math.ceil((dados.agora + 24 * H) / H) * H, b = busca?.b ?? a + 2 * H;
-  return `${eu() && !adm() ? dica('garagem', '<b>Para pedir uma viatura:</b> diga quando sai e quando volta, veja as livres e toque em <b>Sair com esta viatura</b>. A Fiscalização aprova e você acompanha em <b>Meus pedidos</b>.') : ''}
+  return `
   <form class="busca" onsubmit="buscar(event)"><div><label>Retirada · quando sai?</label><input type="datetime-local" name="a" value="${horaIso(a)}" required></div>
     <div><label>Devolução · quando volta?</label><input type="datetime-local" name="b" value="${horaIso(b)}" required></div><button>Ver viaturas livres</button></form>
   ${busca ? `<div class="periodo"><div><b>Viaturas para esse horário</b>${fmt(busca.a)} → ${fmt(busca.b)}</div><button onclick="busca=null;tela(false)">Ver situação de agora</button></div>`
@@ -618,7 +617,7 @@ function entrarAdm() {
       await carregar(); dlg.close(); aba = 'painel'; sub = 'pedidos'; tela(); } catch (e) { $('#ea').textContent = e.message; } };
   dlg.open || dlg.showModal();
 }
-async function sairAdm() { try { await api('/api/sair', { adm: 1 }); } catch {} adk = ''; guarda('adm', ''); ultimoPend = null; await carregar(); aba = 'garagem'; tela(); }
+async function sairAdm() { try { await api('/api/sair', { adm: 1 }); } catch {} adk = ''; guarda('adm', ''); await carregar(); aba = 'garagem'; tela(); }
 
 function painel() {
   const pend = pendentes(), rua = dados.saidas.filter((s) => !s.cancelado && !s.retorno && s.status !== 'pendente' && s.saida <= dados.agora);
@@ -626,26 +625,19 @@ function painel() {
   const subs = [['pedidos', `Pedidos${pend.length ? ` <span class="badge dentro">${pend.length}</span>` : ''}`], ['viaturas', 'Viaturas'], ['pessoas', 'Pessoas'], ['ajustes', 'Ajustes']];
   const topo = `<div class="topo"><div><h1>Painel da Fiscalização</h1><span class="fraco">Tudo o que acontece com as viaturas, num lugar só.</span></div>
     <span class="lado"><button class="sec" onclick="aba='garagem';tela()">Ver a garagem</button><button class="sec verm" onclick="sairAdm()">Sair do admin</button></span></div>
-  <div class="resumo"><button onclick="sub='pedidos';tela(false)"><b style="color:var(--laranja)">${pend.length}</b><span>Esperando aprovação</span></button>
-    <button onclick="sub='pedidos';tela(false)"><b style="color:var(--verm)">${rua.length}</b><span>Na rua agora</span></button>
-    <button onclick="sub='pedidos';tela(false)"><b style="color:var(--info)">${prox.length}</b><span>Saídas aprovadas</span></button>
-    <button onclick="sub='viaturas';tela(false)"><b>${ativas().filter((v) => !v.disponivel).length}</b><span>Viaturas paradas</span></button>
-    <button onclick="sub='pedidos';tela(false)"><b style="color:var(--verm)">${avisos().length}</b><span>Avisos de manutenção</span></button></div>
   <div class="abas">${subs.map(([k, t]) => `<button class="${sub === k ? '' : 'sec'}" onclick="sub='${k}';tela(false)">${t}</button>`).join('')}</div>`;
-  if (sub === 'viaturas') return topo + dica('p-vt', 'Toque numa viatura para <b>trocar as fotos</b>, mudar o nome, deixar indisponível ou excluir.')
-    + cartoes(ativas().map((v) => [v, situacao(v)]), '<button class="vt nova" onclick="editarViatura()"><div class="mais">+</div><div class="nome">Nova viatura</div></button>');
-  if (sub === 'pessoas') return topo + dica('p-pes', 'Aqui estão todas as pessoas com conta no app. Toque numa delas para <b>mudar os dados</b>, <b>zerar a senha</b> ou <b>excluir</b>.')
-    + `<div class="topo"><input id="qp" placeholder="Buscar pelo nome, identidade ou seção…" oninput="filtrarPessoas()" style="margin:0;flex:1"><button onclick="editarUsuario()">+ Cadastrar pessoa</button></div>
+  if (sub === 'viaturas') return topo + cartoes(ativas().map((v) => [v, situacao(v)]), '<button class="vt nova" onclick="editarViatura()"><div class="mais">+</div><div class="nome">Nova viatura</div></button>');
+  if (sub === 'pessoas') return topo + `<div class="topo"><input id="qp" placeholder="Buscar pelo nome, identidade ou seção…" oninput="filtrarPessoas()" style="margin:0;flex:1"><button onclick="editarUsuario()">+ Cadastrar pessoa</button></div>
     <div class="card lista" id="pessoas"></div>`;
   if (sub === 'ajustes') return topo + ajustes();
-  return topo + dica('p-ped', 'Os pedidos novos chegam aqui. Confira e toque em <b>Aprovar</b> ou <b>Recusar</b>. Quem pediu vê a resposta na hora, em Meus pedidos.')
-    + ('Notification' in window && Notification.permission === 'default' ? '<div class="dica"><span>🔔</span><div>Quer um aviso no computador quando chegar pedido novo?</div><button type="button" class="mini" onclick="Notification.requestPermission().then(()=>tela(false))">Ativar avisos</button></div>' : '')
+  return topo + `<div class="res">${[['Esperando aprovação', pend.length], ['Na rua agora', rua.length], ['Saídas aprovadas para os próximos dias', prox.length],
+      ['Viaturas paradas', ativas().filter((v) => !v.disponivel).length], ['Avisos de manutenção', avisos().length]].map(([t, n]) => `<div><span>${t}</span><b>${n}</b></div>`).join('')}</div><div class="adm">`
     + (avisos().length ? `<h2>Manutenção</h2>${[...new Set(avisos().map((a) => a.v))].map((v) => `<div class="pedido"><img src="${fotoSrc(v)}" alt=""><div>
       <div class="lin1"><b>${esc(nomeVt(v.id))}</b></div>${linhasAviso(v)}<div class="botoes"><button class="sec" onclick="editarViatura('${v.id}')">Editar viatura</button></div></div></div>`).join('')}` : '')
     + `<div class="topo" style="margin-bottom:6px"><h2>Esperando aprovação</h2><button class="sec mini" onclick="formSaida()">+ Registrar saída direto</button></div>
     ${pend.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhum pedido esperando. Tudo em dia.</div>'}
     <h2>Na rua agora</h2>${rua.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhuma viatura na rua.</div>'}
-    <h2>Próximas saídas aprovadas</h2>${prox.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhuma saída marcada.</div>'}`;
+    <h2>Próximas saídas aprovadas</h2>${prox.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhuma saída marcada.</div>'}</div>`;
 }
 function filtrarPessoas() {
   const q = sem($('#qp').value), l = dados.usuarios.filter((u) => !q || sem([u.nome, u.nome_completo, u.idt, u.secao, u.divisao].join(' ')).includes(q));
@@ -784,11 +776,6 @@ async function atualizar() {
   const antes = JSON.stringify([dados.saidas, dados.viaturas, dados.usuarios]);
   try { await carregar(); } catch { return; }
   if (!dados) return tela();
-  const n = adm() ? pendentes().length : 0;
-  if (adm() && n > ultimoPend && 'Notification' in window && Notification.permission === 'granted') {
-    const s = pendentes().at(-1); new Notification('Novo pedido de viatura', { body: `${s.solicitante} pediu ${nomeVt(s.viatura)} para ${fmt(s.saida)}`, icon: 'img/brasao.png' });
-  }
-  ultimoPend = adm() ? n : null;
   const parado = !dlg.open && !$('#f') && !$('.ficha') && !document.activeElement?.matches('input,textarea,select');
   if (parado && JSON.stringify([dados.saidas, dados.viaturas, dados.usuarios]) !== antes) tela(false); else cabecalho();
 }
