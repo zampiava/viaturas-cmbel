@@ -36,7 +36,7 @@ globalThis.rotaApi = (db, r, b, h, x) => {
 
   const pub = (u, tudo) => ({ id: u.id, posto: u.posto, guerra: u.guerra, nome: `${u.posto} ${u.guerra}`.trim(), secao: u.secao, divisao: u.divisao,
     motorista: u.motorista, idt: u.idt, ...(tudo ? { nome_completo: u.nome_completo, criado: u.criado, semSenha: !u.senha } : {}) });
-  const perfil = (b) => ({ ...Object.fromEntries(PERFIL.map((k) => [k, txt(b[k], 80)])), idt: txt(b.idt, 20).replace(/\D/g, ''), motorista: b.motorista ? 1 : 0 });
+  const perfil = (b) => ({ ...Object.fromEntries(PERFIL.map((k) => [k, k === 'posto' ? txt(b[k], 80) : txt(b[k], 80).toUpperCase()])), idt: txt(b.idt, 20).replace(/\D/g, ''), motorista: b.motorista ? 1 : 0 }); // nomes em caixa alta (posto fica como na lista)
   const checar = (u, id) => !u.posto || !u.guerra ? 'Preencha o posto ou graduação e o nome de guerra.'
     : !u.nome_completo ? 'Preencha o nome completo.' : !u.idt ? 'Preencha a identidade (só os números).'
     : db.usuarios.some((o) => o.idt === u.idt && o.id !== id) ? 'Já existe uma conta com essa identidade. Use "Entrar".' : null;

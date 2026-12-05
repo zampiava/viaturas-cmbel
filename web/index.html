@@ -17,6 +17,7 @@ h2{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--fraco);text-tran
 p{margin:0 0 14px}.fraco{color:var(--fraco)}
 label{font-size:14px;color:var(--fraco)}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:var(--campo);color:var(--txt);font:inherit;margin:6px 0 14px}
+input:not([type=password]):not([type=datetime-local]),textarea{text-transform:uppercase}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px color-mix(in srgb,var(--azul) 22%,transparent)}
 button{cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:980px;padding:12px 22px;background:var(--azul);color:#fff;transition:transform .2s,filter .2s}
 button.sec{background:var(--campo);color:var(--txt)}button.mini{padding:6px 13px;font-size:14px;font-weight:500}button.verm{color:var(--verm)}
@@ -30,7 +31,7 @@ button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover{filter:br
 .garagem{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .vt{position:relative;background:var(--painel);border:1px solid color-mix(in srgb,var(--azul) 45%,transparent);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .foto{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:12px;background:var(--campo)}
-.vt.off{border-color:var(--borda)}.vt .nome{color:var(--azul);font-size:20px;font-weight:700}.vt.off .nome{color:var(--fraco)}
+.vt.off{border-color:var(--borda)}.vt .nome{color:var(--azul);font-size:20px;font-weight:700;text-transform:uppercase}.vt.off .nome{color:var(--fraco)}
 .cat{font-size:13px;color:var(--fraco);text-transform:uppercase;letter-spacing:.03em}
 .vt .grande{margin-top:10px}.vt .link{background:none;color:var(--txt);font-weight:600;padding:10px}
 .nome{font-weight:600;font-size:17px}.nome small{color:var(--fraco);font-weight:400}.sub{font-size:13px;color:var(--fraco)}
@@ -96,11 +97,13 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .palco{background:#fff;border-radius:14px;height:190px;display:grid;place-items:center;overflow:hidden;margin:8px 0 6px}
 .palco img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.vt.off .palco img{filter:grayscale(1);opacity:.5}
 .titulo{text-align:center;margin:8px 0 4px}.titulo h1{font-size:26px}
-.frota{position:relative;margin:0 -20px}.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - 170px) 20px;gap:0}.trilho::-webkit-scrollbar{display:none}
-.trilho .vt{flex:0 0 340px;scroll-snap-align:center;border:0;background:none;text-align:center;align-items:center;transform:scale(.78);opacity:.45;transition:transform .35s,opacity .35s}
-.trilho .vt.frente{transform:scale(1);opacity:1}.trilho .palco{width:100%;height:220px;background:none}.trilho .vt .nome{color:var(--txt);font-size:22px}
-.trilho .st{justify-content:center}.trilho .acao{width:100%;visibility:hidden}.trilho .vt.frente .acao{visibility:visible}
-.frota .seta{z-index:2;top:130px;background:var(--azul)}.frota .seta.esq{left:max(10px,calc(50% - 250px))}.frota .seta.dir{right:max(10px,calc(50% - 250px))}
+.frota{position:relative;margin:0 -20px}.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - 168px) 20px;gap:0}.trilho::-webkit-scrollbar{display:none}
+.trilho .vt{flex:0 0 320px;margin:0 8px;scroll-snap-align:center;background:#fff;color:#1d1d1f;border:1px solid #e3e3e3;box-shadow:0 4px 14px #0000000f;text-align:center;align-items:center;padding:26px 22px 20px;transform:scale(.9);opacity:.6;transition:transform .35s,opacity .35s}
+.trilho .vt.frente{transform:scale(1);opacity:1;border-color:var(--azul);box-shadow:0 10px 30px #0d3b2226}.trilho .palco{width:100%;height:200px;background:none;margin:14px 0 4px}
+.trilho .vt .nome{color:#0d3b22;font-size:20px}.trilho .cat{color:#555;text-transform:none;font-size:15px}.trilho .vt.off .nome{color:#999}
+.fpts{display:flex;gap:10px;justify-content:center;margin:2px 0 8px}.fpts i{width:12px;height:12px;border-radius:50%;border:1.5px solid #bbb;cursor:pointer}.fpts i.on{background:#7ed957;border-color:#7ed957}
+.trilho .st{justify-content:center}.trilho .acao{width:100%;margin-top:6px;visibility:hidden}.trilho .vt.frente .acao{visibility:visible}.trilho .link{text-decoration:underline;color:#0d3b22}
+.frota .seta{z-index:2;top:200px;background:var(--azul)}.frota .seta.esq{left:10px}.frota .seta.dir{right:10px}
 .pontos{display:flex;justify-content:center;gap:6px;margin:-6px 0 10px}.pontos i{width:7px;height:7px;border-radius:50%;background:var(--borda)}.pontos i.on{background:var(--azul);width:18px;border-radius:99px}
 /* Ficha da viatura: aparece na tela e sai igual na impressão / PDF */
 .ficha{background:#fff;color:#000;border-radius:6px;padding:28px 32px;box-shadow:var(--sombra);max-width:800px;margin:0 auto;font-size:14px;line-height:1.35}
@@ -118,7 +121,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
-  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho{padding:10px calc(50% - 135px) 20px}.trilho .vt{flex-basis:270px}.trilho .palco{height:170px}.frota .seta{top:100px;left:6px}.frota .seta.dir{left:auto;right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
+  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho{padding:10px calc(50% - 135px) 20px}.trilho .vt{flex-basis:260px}.trilho .palco{height:170px}.frota .seta{top:180px}.frota .seta.esq{left:4px}.frota .seta.dir{right:4px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
   .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
@@ -303,10 +306,10 @@ function situacao(v) {
 
 function cartoes(lista, nova, carrossel) { // admin: editar; usuário: pedir. Foto e "Ver detalhes" abrem fotos e reservas.
   const g = `${lista.map(([v, s]) => `<div class="vt ${v.disponivel ? '' : 'off'}" data-id="${v.id}">
-    ${carrossel ? '' : `<div class="nome">${esc(v.nome)}</div>`}
+    <div class="nome">${esc(v.nome)}</div>
+    <div class="cat">${esc((TIPOS[v.tipo] || TIPOS.sedan)[0])}${v.placa ? ` · ${esc(v.placa)}` : ''}${!carrossel && v.fotos?.length > 1 ? ` · ${v.fotos.length} fotos` : ''}</div>
     <div class="palco"><img src="${fotoSrc(v)}" alt="" onclick="${carrossel ? `centro(this)||detalhe('${v.id}')` : `detalhe('${v.id}')`}"></div>
-    ${carrossel ? `<div class="nome">${esc(v.nome)}</div>` : ''}
-    <div class="cat">${esc((TIPOS[v.tipo] || TIPOS.sedan)[0])}${v.placa ? ` · ${esc(v.placa)}` : ''}${v.fotos?.length > 1 ? ` · ${v.fotos.length} fotos` : ''}</div>
+    ${carrossel && fotosDe(v).length > 1 ? `<div class="fpts">${fotosDe(v).map((f, i) => `<i class="${i ? '' : 'on'}" onclick="verFoto(this,'${esc(f)}')"></i>`).join('')}</div>` : ''}
     <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${s.s && s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}
     <div class="acao">${adm() ? `<button class="grande" onclick="editarViatura('${v.id}')">Editar viatura</button>`
       : v.disponivel && s.cls !== 'ocupada' ? `<button class="grande" onclick="formSaida('${v.id}')">Sair com esta viatura</button>` : ''}
@@ -317,6 +320,7 @@ function cartoes(lista, nova, carrossel) { // admin: editar; usuário: pedir. Fo
 }
 // Carrossel: a viatura do meio fica grande; as dos lados, menores. Setas, arrastar ou teclado passam.
 const trilho = () => $('.trilho');
+const verFoto = (b, src) => { const c = b.closest('.vt'); c.querySelector('.palco img').src = src; c.querySelectorAll('.fpts i').forEach((i) => i.classList.toggle('on', i === b)); };
 function frente() {
   const t = trilho(); if (!t) return; const meio = t.scrollLeft + t.clientWidth / 2; let melhor = 0, d = Infinity;
   [...t.children].forEach((c, i) => { const x = Math.abs(c.offsetLeft + c.offsetWidth / 2 - meio); if (x < d) { d = x; melhor = i; } });

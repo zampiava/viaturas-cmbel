@@ -5,7 +5,7 @@ const CAMPOS_SAIDA = [['solicitante', 'Solicitante'], ['motorista', 'Motorista']
 const TEXTO_SAIDA = ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida'];
 // Monta a saída a partir do que veio do formulário (só campos conhecidos, texto limitado).
 globalThis.montarSaida = (b) => ({ viatura: String(b.viatura || ''), saida: Number(b.saida), previsao: Number(b.previsao),
-  ...Object.fromEntries(TEXTO_SAIDA.map((k) => [k, String(b[k] ?? '').trim().slice(0, 500)])) });
+  ...Object.fromEntries(TEXTO_SAIDA.map((k) => [k, String(b[k] ?? '').trim().slice(0, 500).toUpperCase()])) });
 
 // s: saída nova/editada; outras: todas as saídas; v: a viatura; agora: ms.
 globalThis.validarSaida = (s, outras, v, agora) => {
