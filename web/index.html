@@ -23,7 +23,7 @@ button.sec{background:var(--campo);color:var(--txt)}button.mini{padding:6px 13px
 button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover{filter:brightness(1.08)}button:not(:disabled):active{transform:scale(.95)}
 .erro{color:var(--verm);font-size:15px;margin:0 0 12px}.erro:not(:empty){background:color-mix(in srgb,var(--verm) 10%,transparent);padding:10px 14px;border-radius:12px}
 .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.abas{display:flex;gap:2px;background:var(--campo);padding:3px;border-radius:12px;margin:0 auto 24px;max-width:360px}
+.abas{display:flex;gap:2px;background:var(--campo);padding:3px;border-radius:12px;margin:0 auto 24px;max-width:480px}
 .abas button{flex:1;padding:7px 10px;border-radius:9px;font-size:15px;font-weight:500;background:var(--painel);color:var(--txt);box-shadow:0 1px 4px #00000026}.abas button.sec{background:none;box-shadow:none}
 .resumo{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.resumo div{flex:1;min-width:120px;background:var(--painel);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra)}
 .resumo b{display:block;font-size:26px;line-height:1.1}.resumo span{font-size:13px;color:var(--fraco)}
@@ -40,9 +40,18 @@ button:disabled{opacity:.35;cursor:default}button:not(:disabled):hover{filter:br
 .ped{background:var(--campo);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}.ped small{color:var(--fraco)}
 .acoes{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px}.acoes span{display:flex;gap:8px;flex-wrap:wrap}
 .chave{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:16px;color:var(--txt)}.chave input{width:20px;height:20px;margin:0}
-dialog{background:var(--painel);color:var(--txt);border:0;border-radius:22px;padding:24px;max-width:540px;width:calc(100% - 32px);box-shadow:0 24px 70px #00000040}
+dialog{background:var(--painel);color:var(--txt);border:0;border-radius:22px;padding:24px;max-width:640px;width:calc(100% - 32px);box-shadow:0 24px 70px #00000040}
 dialog::backdrop{background:#00000059;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog .foto{border-radius:14px;height:190px}
+dialog .foto{border-radius:14px;height:240px}
+.gal{position:relative;margin-bottom:12px}.tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
+.tira img{flex:0 0 100%;width:100%;height:280px;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;background:var(--campo)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border-radius:50%;background:#0009;color:#fff;font-size:26px;line-height:1}.seta:not(:disabled):active{transform:translateY(-50%) scale(.92)}
+.seta.esq{left:10px}.seta.dir{right:10px}.cont,.nf{position:absolute;background:#0009;color:#fff;font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px}.cont{bottom:10px;right:12px}.nf{top:10px;right:10px}
+.vt{position:relative}dialog img.foto{cursor:zoom-in}
+#zoom{max-width:min(1200px,96vw);padding:0;background:#000;overflow:hidden}#zoom img{display:block;max-width:100%;max-height:88vh;margin:auto}#zoom .fechar{position:absolute;top:10px;right:10px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--borda)}.item:last-child{border-bottom:0}.item>div{flex:1}.item img{width:72px;height:48px;object-fit:cover;border-radius:8px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:6px 0 12px}.fotos div{background:var(--campo);border-radius:12px;padding:6px;text-align:center;font-size:12px}
+.fotos img{width:100%;height:80px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}.fotos button{padding:4px 8px;font-size:12px;margin:2px}
 .quadro{overflow-x:auto;background:var(--painel);border-radius:20px;padding:6px 16px;box-shadow:var(--sombra)}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px 8px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}tr:last-child td{border-bottom:0}
 th{color:var(--fraco);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -60,7 +69,7 @@ footer{text-align:center;padding:0 16px 28px}footer button{background:none;color
 .ficha table{font-size:13px;margin-bottom:12px}.ficha th,.ficha td{border:1px solid #000;padding:6px 8px;color:#000;text-transform:none;letter-spacing:0;font-size:13px}
 .ficha th{background:#eee;width:32%;font-weight:600}.ficha .sec{background:#d9d9d9;text-align:center;font-weight:700}
 .ficha .vtf{display:flex;gap:14px;align-items:center;margin-bottom:12px}.ficha .vtf img{width:160px;height:100px;object-fit:cover;border:1px solid #000}
-.ficha .assin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:44px;text-align:center;font-size:12px}.ficha .assin div{border-top:1px solid #000;padding-top:4px}
+.ficha .assin{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:24px;margin-top:44px;text-align:center;font-size:12px}.ficha .assin div{border-top:1px solid #000;padding-top:4px}
 .ficha .rodape{margin-top:18px;font-size:11px;color:#444;text-align:center}
 @media(max-width:640px){h1{font-size:24px}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
@@ -68,16 +77,18 @@ footer{text-align:center;padding:0 16px 28px}footer button{background:none;color
 </style>
 </head>
 <body>
-<header class="noprint"><div class="marca"><img src="/img/brasao.png" alt="Brasão do CMBEL"><div><b>Viaturas CMBEL</b><small>Colégio Militar de Belém</small></div></div></header>
+<header class="noprint"><div class="marca"><img src="/img/brasao.png" alt="Brasão do CMBEL"><div><b>Viaturas CMBEL</b><small>Colégio Militar de Belém</small></div></div><span id="hadm"></span></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
+<dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
 <script src="/regras.js"></script>
 <script>
-const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+let token = ''; try { token = sessionStorage.getItem('adm') || ''; } catch {}
 const api = async (url, body) => {
-  const r = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Admin': token }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json(); if (!r.ok) throw new Error(j.erro); return j;
 };
 const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
@@ -86,22 +97,58 @@ const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).to
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
 const TIPOS = { onibus: ['Ônibus', 'onibus.jpg'], ambulancia: ['Ambulância', 'ambulancia.jpg'], doblo: ['Doblò / utilitário', 'doblo.jpg'],
   caminhao: ['Caminhão', '5ton.jpg'], van: ['Mini-van (Spin)', 'spin.jpg'], sedan: ['Sedã', 'versa.jpg'] };
-const fotoSrc = (v) => esc(v?.foto || `/img/${(TIPOS[v?.tipo] || TIPOS.sedan)[1]}`);
+const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
+  assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
+const fotosDe = (v) => v?.fotos?.length ? v.fotos : [`/img/${(TIPOS[v?.tipo] || TIPOS.sedan)[1]}`];
+const fotoSrc = (v) => esc(fotosDe(v)[0]);
 const foto = (v) => `<img class="foto" src="${fotoSrc(v)}" alt="">`;
 const cor = (c) => `var(--${c === 'livre' ? 'verde' : c === 'agend' ? 'laranja' : c ? 'verm' : 'fraco'})`;
 let dados, aba = 'garagem';
+const adm = () => dados.admin;
+const ativas = () => dados.viaturas.filter((v) => !v.excluida);
 const vtDe = (id) => dados.viaturas.find((v) => v.id === id);
-const nomeVt = (id) => { const v = vtDe(id); return v ? v.nome + (v.placa ? ` · ${v.placa}` : '') : id; };
+const nomeVt = (id) => { const v = vtDe(id); return v ? v.nome + (v.placa ? ` · ${v.placa}` : '') + (v.excluida ? ' (excluída)' : '') : id; };
+const linhas = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 
-async function carregar() { dados = await api('/api/dados'); }
+async function carregar() {
+  dados = await api('/api/dados');
+  if (token && !dados.admin) sairAdm(false); // sessão vencida (ex.: servidor reiniciou)
+}
 async function iniciar() { await carregar(); tela(); }
 function tela() {
-  const abas = [['garagem', 'Garagem'], ['historico', 'Histórico']]
+  if (aba === 'admin' && !adm()) aba = 'garagem';
+  $('#hadm').innerHTML = adm() ? '<button class="sec mini" onclick="sairAdm()">Sair do modo admin</button>' : '<button class="sec mini" onclick="entrarAdm()">Admin</button>';
+  const abas = [['garagem', 'Garagem'], ['historico', 'Histórico'], ...(adm() ? [['admin', 'Administração']] : [])]
     .map(([k, t]) => `<button class="${aba === k ? '' : 'sec'}" onclick="aba='${k}';tela()">${t}</button>`).join('');
-  app.innerHTML = `<div class="abas noprint">${abas}</div>` + (aba === 'garagem' ? garagem() : historico());
+  app.innerHTML = `<div class="abas noprint">${abas}</div>` + (aba === 'garagem' ? garagem() : aba === 'historico' ? historico() : admin());
   if (aba === 'historico') filtrar();
+  if (aba === 'admin') ligarAdmin();
   scrollTo(0, 0);
 }
+
+// Galeria de fotos: arrastar no celular, setas ou teclado no notebook, clique para ampliar
+function galeria(v) {
+  const f = fotosDe(v);
+  if (f.length < 2) return `<img class="foto" src="${esc(f[0])}" alt="" onclick="ampliar('${v.id}',0)">`;
+  return `<div class="gal"><div class="tira" onscroll="contar(this)">${f.map((s, i) => `<img src="${esc(s)}" alt="" onclick="ampliar('${v.id}',${i})">`).join('')}</div>
+    <button type="button" class="seta esq" onclick="passar(this,-1)" aria-label="Foto anterior">‹</button><button type="button" class="seta dir" onclick="passar(this,1)" aria-label="Próxima foto">›</button>
+    <span class="cont">1 / ${f.length}</span></div>`;
+}
+const passar = (b, d) => { const t = b.parentNode.querySelector('.tira'), n = t.children.length, i = Math.round(t.scrollLeft / t.clientWidth);
+  t.scrollTo({ left: ((i + d + n) % n) * t.clientWidth, behavior: 'smooth' }); };
+const contar = (t) => { t.parentNode.querySelector('.cont').textContent = `${Math.round(t.scrollLeft / t.clientWidth) + 1} / ${t.children.length}`; };
+function ampliar(id, i) {
+  const f = fotosDe(vtDe(id)); i = (i + f.length) % f.length;
+  zoom.innerHTML = `<img src="${esc(f[i])}" alt="">${f.length > 1 ? `<button class="seta esq" onclick="ampliar('${id}',${i - 1})" aria-label="Foto anterior">‹</button>
+    <button class="seta dir" onclick="ampliar('${id}',${i + 1})" aria-label="Próxima foto">›</button><span class="cont">${i + 1} / ${f.length}</span>` : ''}
+    <button class="sec mini fechar" onclick="zoom.close()">Fechar</button>`;
+  zoom.onkeydown = (e) => { if (e.key === 'ArrowLeft') ampliar(id, i - 1); if (e.key === 'ArrowRight') ampliar(id, i + 1); };
+  zoom.open || zoom.showModal();
+}
+dlg.addEventListener('keydown', (e) => { // setas do teclado passam as fotos da viatura aberta
+  const g = dlg.querySelector('.gal'); if (!g || zoom.open || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft') passar(g.firstChild, -1); if (e.key === 'ArrowRight') passar(g.firstChild, 1);
+});
 
 // Situação de cada saída e de cada viatura
 function estado(s) {
@@ -120,22 +167,31 @@ function situacao(v) {
 }
 
 function garagem() {
-  const sits = dados.viaturas.map((v) => [v, situacao(v)]);
+  const sits = ativas().map((v) => [v, situacao(v)]);
   const conta = (f) => sits.filter(f).length;
   const ordem = (x) => !x[0].disponivel ? 3 : x[1].cls === 'missao' ? 1 : x[1].cls === 'agend' ? 2 : 0;
-  return `<div class="topo"><div><h1>Viaturas</h1><span class="fraco" style="font-size:15px">Toque numa viatura para ver a situação, registrar a saída ou o retorno.</span></div>
+  return `<div class="topo"><div><h1>Viaturas</h1><span class="fraco" style="font-size:15px">Clique numa viatura para ver as fotos, a situação, registrar a saída ou o retorno.</span></div>
     <button onclick="formSaida()">Registrar saída</button></div>
   <div class="resumo"><div><b style="color:var(--verde)">${conta(([v, s]) => v.disponivel && s.cls !== 'missao')}</b><span>Disponíveis</span></div>
     <div><b style="color:var(--verm)">${conta(([, s]) => s.cls === 'missao')}</b><span>Em missão</span></div>
     <div><b style="color:var(--laranja)">${dados.saidas.filter((s) => !s.cancelado && !s.retorno && s.saida > dados.agora).length}</b><span>Saídas agendadas</span></div>
     <div><b>${conta(([v]) => !v.disponivel)}</b><span>Indisponíveis</span></div></div>
   <div class="garagem">${sits.sort((a, b) => ordem(a) - ordem(b)).map(([v, s]) => `<button class="vt ${v.disponivel ? '' : 'off'}" onclick="detalhe('${v.id}')">${foto(v)}
+    ${v.fotos?.length > 1 ? `<span class="nf">${v.fotos.length} fotos</span>` : ''}
     <div class="nome">${esc(v.nome)}${v.placa ? ` <small>· ${esc(v.placa)}</small>` : ''}</div>
     <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>
     ${s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}</button>`).join('')}
-    <button class="vt nova" onclick="editarViatura()"><div class="mais">+</div><div class="nome">Nova viatura</div></button></div>`;
+    ${adm() ? '<button class="vt nova" onclick="editarViatura()"><div class="mais">+</div><div class="nome">Nova viatura</div></button>' : ''}</div>`;
 }
 
+function botoesSaida(x, vt) {
+  const aberta = !x.retorno && !x.cancelado;
+  return `<button class="sec mini" onclick="ficha(${x.id})">Ficha</button>
+    ${aberta && x.saida <= dados.agora ? `<button class="mini" onclick="formRetorno(${x.id})">Registrar retorno</button>` : ''}
+    ${(aberta || (adm() && !x.cancelado)) ? `<button class="sec mini" onclick="formSaida('${vt}',${x.id})">Editar</button>` : ''}
+    ${aberta ? `<button class="sec mini verm" onclick="cancelar(${x.id})">Cancelar</button>` : ''}
+    ${adm() ? `<button class="sec mini verm" onclick="excluirSaida(${x.id})">Excluir</button>` : ''}`;
+}
 function detalhe(id) {
   const v = vtDe(id), s = situacao(v);
   const abertas = dados.saidas.filter((x) => x.viatura === id && !x.cancelado && !x.retorno).sort((a, b) => a.saida - b.saida);
@@ -143,14 +199,12 @@ function detalhe(id) {
   const item = (x) => { const [t, c] = estado(x);
     return `<div class="ped"><span class="chip" style="--c:${cor(c)}">${t}</span>
       <b>${esc(x.motorista)}</b> → ${esc(x.destino)}<br><small>Saída ${fmt(x.saida)} · ${x.retorno ? 'voltou ' + fmt(x.retorno) : 'previsão ' + fmt(x.previsao)}<br>${esc(x.missao)}</small>
-      <div class="acoes" style="justify-content:flex-start;margin-top:8px"><button class="sec mini" onclick="ficha(${x.id})">Ficha</button>
-      ${!x.retorno && !x.cancelado ? `${x.saida <= dados.agora ? `<button class="mini" onclick="formRetorno(${x.id})">Registrar retorno</button>` : ''}
-        <button class="sec mini" onclick="formSaida('${id}',${x.id})">Editar</button><button class="sec mini verm" onclick="cancelar(${x.id})">Cancelar</button>` : ''}</div></div>`; };
-  dlg.innerHTML = `${foto(v)}<h1 style="margin:6px 0 2px">${esc(v.nome)}</h1>${v.placa ? `<div class="fraco">${esc(v.placa)}</div>` : ''}
+      <div class="acoes" style="justify-content:flex-start;margin-top:8px">${botoesSaida(x, id)}</div></div>`; };
+  dlg.innerHTML = `${galeria(v)}<h1 style="margin:6px 0 2px">${esc(v.nome)}</h1>${v.placa ? `<div class="fraco">${esc(v.placa)}</div>` : ''}
     <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>
     ${abertas.length ? `<h2>Em andamento e agendadas</h2>${abertas.map(item).join('')}` : ''}
     <h2>Últimas saídas</h2>${ultimas.map(item).join('') || '<small class="fraco">Nenhuma saída registrada.</small>'}
-    <div class="acoes"><button class="sec" onclick="editarViatura('${id}')">Editar viatura</button>
+    <div class="acoes">${adm() ? `<button class="sec" onclick="editarViatura('${id}')">Editar viatura</button>` : '<span></span>'}
       <span><button class="sec" onclick="dlg.close()">Fechar</button>${v.disponivel ? `<button onclick="formSaida('${id}')">Registrar saída</button>` : ''}</span></div>`;
   dlg.open || dlg.showModal();
 }
@@ -159,15 +213,16 @@ function detalhe(id) {
 function formSaida(vt = '', id) {
   dlg.close();
   const s = id ? dados.saidas.find((x) => x.id === id) : { viatura: vt, saida: Math.floor(Date.now() / 6e4) * 6e4 };
-  const prev = s.previsao ?? s.saida + 2 * H;
-  const livres = dados.viaturas.filter((v) => v.disponivel);
+  const prev = s.previsao ?? s.saida + 2 * H, comRetorno = adm() && id && s.retorno;
+  const opcoes = ativas().filter((v) => v.disponivel || v.id === s.viatura);
+  const pessoas = (so) => dados.usuarios.filter((u) => !so || u.motorista).map((u) => `<option value="${esc(u.nome)}">`).join('');
   app.innerHTML = `<div class="card"><h1>${id ? `Editar saída nº ${numero(s)}` : 'Registrar saída'}</h1>
   <p class="fraco">Todos os dados ficam guardados no histórico. Ao salvar, a ficha da viatura abre pronta para imprimir.</p>
-  <form id="f" novalidate>
-    <label>Viatura</label><select name="viatura" required><option value=""></option>${livres.map((v) => `<option value="${v.id}" ${v.id === s.viatura ? 'selected' : ''}>${esc(nomeVt(v.id))}</option>`).join('')}</select>
-    <h2>Quem pede</h2><div class="linha"><div><label>Solicitante (posto e nome)</label><input name="solicitante" placeholder="Ex.: 2º Ten Zampiva" required></div>
+  <form id="f" novalidate><datalist id="dl-p">${pessoas()}</datalist><datalist id="dl-m">${pessoas(true)}</datalist>
+    <label>Viatura</label><select name="viatura" required><option value=""></option>${opcoes.map((v) => `<option value="${v.id}" ${v.id === s.viatura ? 'selected' : ''}>${esc(nomeVt(v.id))}</option>`).join('')}</select>
+    <h2>Quem pede</h2><div class="linha"><div><label>Solicitante (posto e nome)</label><input name="solicitante" list="dl-p" placeholder="Ex.: 2º Ten Zampiva" required></div>
       <div><label>Seção</label><input name="secao" placeholder="Ex.: Aprovisionamento"></div></div>
-    <h2>Quem dirige</h2><div class="linha"><div><label>Motorista (posto e nome)</label><input name="motorista" placeholder="Ex.: Cb Silva" required></div>
+    <h2>Quem dirige</h2><div class="linha"><div><label>Motorista (posto e nome)</label><input name="motorista" list="dl-m" placeholder="Ex.: Cb Silva" required></div>
       <div><label>Identidade do motorista</label><input name="motorista_idt" inputmode="numeric"></div></div>
     <h2>Missão</h2><label>Local de apresentação (onde a viatura pega)</label><input name="apresentacao" placeholder="Ex.: Porta lateral do rancho" required>
     <label>Destino</label><input name="destino" placeholder="Ex.: 2º BIS, Aeroporto, 8ª RM" required>
@@ -176,15 +231,22 @@ function formSaida(vt = '', id) {
     <h2>Horários</h2><div class="linha"><div><label>Saída</label><input type="datetime-local" name="saida" required></div>
       <div><label>Previsão de retorno</label><input type="datetime-local" name="previsao" required></div>
       <div><label>Km na saída</label><input name="km_saida" inputmode="numeric"></div></div>
+    ${comRetorno ? `<h2>Retorno</h2><div class="linha"><div><label>Data e hora do retorno</label><input type="datetime-local" name="retorno"></div>
+      <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric"></div></div><label>Alterações</label><textarea name="obs_retorno" rows="2"></textarea>` : ''}
     <p class="erro" id="e"></p>
     <div class="acoes"><button type="button" class="sec" onclick="tela()">Cancelar</button><button>${id ? 'Salvar' : 'Registrar saída e gerar ficha'}</button></div></form></div>`;
   const f = $('#f');
-  for (const k of ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida']) f.elements[k].value = s[k] || '';
+  for (const k of ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida', 'km_retorno', 'obs_retorno']) if (f.elements[k]) f.elements[k].value = s[k] || '';
   f.saida.value = horaIso(s.saida); f.previsao.value = horaIso(prev);
+  if (comRetorno) f.retorno.value = horaIso(s.retorno);
+  const achar = (nome) => dados.usuarios.find((u) => u.nome === nome.trim());
+  f.motorista.onchange = () => { const u = achar(f.motorista.value); if (u?.idt) f.motorista_idt.value = u.idt; };
+  f.solicitante.onchange = () => { const u = achar(f.solicitante.value); if (u?.secao && !f.secao.value) f.secao.value = u.secao; };
   f.saida.onchange = () => { const a = +new Date(f.saida.value); if (a && +new Date(f.previsao.value) <= a) f.previsao.value = horaIso(a + 2 * H); };
   f.oninput = () => { $('#e').textContent = ''; };
   f.onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f)), b = f.querySelector('button:not([type])'); b.disabled = true;
-    try { const r = await api('/api/saida', { ...d, id, saida: +new Date(d.saida), previsao: +new Date(d.previsao) }); await carregar(); ficha(r.id); return; }
+    try { const r = await api('/api/saida', { ...d, id, saida: +new Date(d.saida), previsao: +new Date(d.previsao), retorno: d.retorno ? +new Date(d.retorno) : null });
+      await carregar(); ficha(r.id); return; }
     catch (e) { $('#e').textContent = e.message; $('#e').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     b.disabled = false; };
   scrollTo(0, 0);
@@ -206,18 +268,24 @@ async function cancelar(id) {
   if (!(await confirmar('Cancelar esta saída? Ela continua no histórico como cancelada.'))) return;
   try { await api('/api/cancelar', { id }); await carregar(); tela(); } catch (e) { avisar(e.message); }
 }
+async function excluirSaida(id) {
+  if (!(await confirmar('Excluir esta saída de vez? Ela some do histórico e não dá para desfazer.', 'Excluir', 'Não'))) return;
+  try { await api('/api/saida-excluir', { id }); await carregar(); tela(); } catch (e) { avisar(e.message); }
+}
 
-// Ficha da viatura: o motorista leva na saída. "Imprimir" também salva em PDF.
+// Ficha da viatura: o motorista leva na saída. "Imprimir" também salva em PDF. O texto da folha é editável na Administração.
 function ficha(id) {
   dlg.close();
-  const s = dados.saidas.find((x) => x.id === id), v = vtDe(s.viatura) || {}, [st] = estado(s);
-  const lin = (t, val) => `<tr><th>${t}</th><td>${val ? esc(val) : '&nbsp;'}</td></tr>`;
+  const s = dados.saidas.find((x) => x.id === id), v = vtDe(s.viatura) || {}, [st] = estado(s), c = { ...FICHA, ...dados.config };
+  const lin = (t, val) => `<tr><th>${t}</th><td>${val ? esc(val) : '&nbsp;'}</td></tr>`, assin = linhas(c.assin);
   app.innerHTML = `<div class="acoes noprint" style="max-width:800px;margin:0 auto 14px"><button class="sec" onclick="tela()">Voltar</button>
-    <span>${!s.retorno && !s.cancelado && s.saida <= dados.agora ? `<button class="sec" onclick="formRetorno(${id})">Registrar retorno</button>` : ''}<button onclick="print()">Imprimir / salvar PDF</button></span></div>
+    <span>${!s.retorno && !s.cancelado && s.saida <= dados.agora ? `<button class="sec" onclick="formRetorno(${id})">Registrar retorno</button>` : ''}
+    ${(adm() && !s.cancelado) || (!s.retorno && !s.cancelado) ? `<button class="sec" onclick="formSaida('${s.viatura}',${id})">Editar</button>` : ''}
+    <button onclick="print()">Imprimir / salvar PDF</button></span></div>
   <div class="ficha">
-    <div class="cab"><img src="/img/brasao.png" alt=""><div><b>MINISTÉRIO DA DEFESA<br>EXÉRCITO BRASILEIRO<br>COLÉGIO MILITAR DE BELÉM</b></div>
+    <div class="cab"><img src="/img/brasao.png" alt=""><div><b>${linhas(c.cab).map(esc).join('<br>')}</b></div>
       <div class="num">Ficha nº<b>${numero(s)}</b>${st}</div></div>
-    <h3>FICHA DE SAÍDA DE VIATURA</h3>
+    <h3>${esc(c.titulo)}</h3>
     <div class="vtf"><img src="${fotoSrc(v)}" alt=""><div><b style="font-size:17px">${esc(v.nome || s.viatura)}</b><br>Placa / EB: ${esc(v.placa) || '____________'}</div></div>
     <table><tr><td class="sec" colspan="2">MISSÃO</td></tr>
       ${lin('Solicitante', [s.solicitante, s.secao].filter(Boolean).join(' · '))}
@@ -230,18 +298,18 @@ function ficha(id) {
       ${lin('Km rodados', s.km_retorno && s.km_saida ? `${s.km_retorno - s.km_saida} km` : '')}
       ${lin('Alterações', s.obs_retorno)}
       ${s.cancelado ? lin('Cancelada em', fmt(s.cancelado)) : ''}</table>
-    <div class="assin"><div>Motorista</div><div>Solicitante</div><div>Fiscal Administrativo</div></div>
-    <div class="rodape">Registrada em ${fmt(s.criado)} · impressa em ${fmt(Date.now())} · Viaturas CMBEL</div>
+    ${assin.length ? `<div class="assin" style="--n:${assin.length}">${assin.map((a) => `<div>${esc(a)}</div>`).join('')}</div>` : ''}
+    <div class="rodape">${c.rodape ? `${esc(c.rodape)}<br>` : ''}Registrada em ${fmt(s.criado)} · impressa em ${fmt(Date.now())} · Viaturas CMBEL</div>
   </div>`;
   scrollTo(0, 0);
 }
 
 // Histórico: tudo o que saiu, com busca por qualquer dado
 function historico() {
-  return `<div class="topo noprint"><div><h1>Histórico de saídas</h1><span class="fraco" style="font-size:15px">Toque numa linha para abrir a ficha.</span></div>
+  return `<div class="topo noprint"><div><h1>Histórico de saídas</h1><span class="fraco" style="font-size:15px">Clique numa linha para abrir a ficha.</span></div>
     <button class="sec" onclick="print()">Imprimir lista</button></div>
   <div class="filtros noprint"><input id="q" placeholder="Buscar motorista, destino, missão, solicitante…" oninput="filtrar()">
-    <select id="fv" onchange="filtrar()"><option value="">Todas as viaturas</option>${dados.viaturas.map((v) => `<option value="${v.id}">${esc(v.nome)}</option>`).join('')}</select>
+    <select id="fv" onchange="filtrar()"><option value="">Todas as viaturas</option>${dados.viaturas.map((v) => `<option value="${v.id}">${esc(nomeVt(v.id))}</option>`).join('')}</select>
     <input type="date" id="de" onchange="filtrar()" title="De"><input type="date" id="ate" onchange="filtrar()" title="Até"></div>
   <div class="quadro"><table><thead><tr><th>Nº</th><th>Viatura</th><th>Motorista</th><th>Destino / missão</th><th>Saída</th><th>Retorno</th><th>Situação</th></tr></thead><tbody id="lista"></tbody></table></div>`;
 }
@@ -254,45 +322,125 @@ function filtrar() {
   $('#lista').innerHTML = lista.map((s) => { const [t, c] = estado(s);
     return `<tr onclick="ficha(${s.id})"><td>${numero(s)}</td><td>${esc(nomeVt(s.viatura))}</td><td>${esc(s.motorista)}<br><small class="fraco">pedido por ${esc(s.solicitante)}</small></td>
       <td><b>${esc(s.destino)}</b><br><small class="fraco">${esc(s.missao)}</small></td><td>${fmt(s.saida)}</td><td>${s.retorno ? fmt(s.retorno) : `<small class="fraco">prev. ${fmt(s.previsao)}</small>`}</td>
-      <td><span class="chip" style="--c:${cor(c)}">${t}</span></td></tr>`; }).join('')
+      <td><span class="chip" style="--c:${cor(c)}">${t}</span>${adm() ? ` <button class="sec mini verm" onclick="event.stopPropagation();excluirSaida(${s.id})">Excluir</button>` : ''}</td></tr>`; }).join('')
     || '<tr><td colspan="7" class="fraco" style="text-align:center">Nenhuma saída encontrada.</td></tr>';
 }
 
-// Viaturas: foto, nome, placa e situação
-function lerFoto(arquivo) { // reduz para no máx. 800 px de largura (JPEG)
+// Modo administrador: senha libera editar viaturas, fotos, usuários, saídas e a folha de impressão
+function entrarAdm() {
+  const nova = !dados.temSenha;
+  dlg.innerHTML = `<h1>${nova ? 'Criar a senha do administrador' : 'Modo administrador'}</h1>
+    <p class="fraco">${nova ? 'Ainda não há senha. Quem souber a senha criada agora poderá editar viaturas, fotos, usuários, saídas e a folha de impressão.' : 'Digite a senha para editar viaturas, fotos, usuários, saídas e a folha de impressão.'}</p>
+    <form id="fa"><label>Senha</label><input type="password" name="senha" autocomplete="${nova ? 'new-password' : 'current-password'}" required>
+    ${nova ? '<label>Repita a senha</label><input type="password" name="senha2" autocomplete="new-password" required>' : ''}
+    <p class="erro" id="ea"></p><div class="acoes"><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Entrar</button></div></form>`;
+  $('#fa').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    if (nova && d.senha !== d.senha2) return void ($('#ea').textContent = 'As senhas não conferem.');
+    try { token = (await api('/api/admin-entrar', { senha: d.senha })).token; try { sessionStorage.setItem('adm', token); } catch {}
+      await carregar(); dlg.close(); aba = 'admin'; tela(); } catch (e) { $('#ea').textContent = e.message; } };
+  dlg.open || dlg.showModal();
+}
+function sairAdm(redesenhar = true) {
+  token = ''; try { sessionStorage.removeItem('adm'); } catch {}
+  if (dados) dados.admin = false;
+  if (redesenhar) tela();
+}
+function admin() {
+  const c = { ...FICHA, ...dados.config };
+  return `<div class="topo"><div><h1>Administração</h1><span class="fraco" style="font-size:15px">O que você mudar aqui vale para todos que usam o app.</span></div></div>
+  <div class="card"><div class="topo" style="margin-bottom:6px"><h2 style="margin:0">Viaturas</h2><button class="mini" onclick="editarViatura()">+ Nova viatura</button></div>
+    ${ativas().map((v) => `<div class="item"><img src="${fotoSrc(v)}" alt=""><div><b>${esc(v.nome)}</b><br><small class="fraco">${esc(v.placa || 'sem placa')} · ${v.fotos?.length || 0} foto(s) · ${v.disponivel ? 'disponível' : 'indisponível'}</small></div>
+      <button class="sec mini" onclick="editarViatura('${v.id}')">Editar</button></div>`).join('')}</div>
+  <div class="card"><div class="topo" style="margin-bottom:6px"><h2 style="margin:0">Usuários</h2><button class="mini" onclick="editarUsuario()">+ Novo usuário</button></div>
+    <p class="fraco" style="font-size:14px;margin:0">Aparecem como sugestão ao registrar uma saída. Os marcados como motorista já preenchem a identidade.</p>
+    ${dados.usuarios.map((u) => `<div class="item"><div><b>${esc(u.nome)}</b> ${u.motorista ? '<span class="chip" style="--c:var(--azul)">Motorista</span>' : ''}
+      <br><small class="fraco">${[u.idt && `Idt ${u.idt}`, u.secao].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>
+      <button class="sec mini" onclick="editarUsuario(${u.id})">Editar</button></div>`).join('') || '<p class="fraco">Nenhum usuário cadastrado.</p>'}</div>
+  <div class="card"><h2 style="margin-top:0">Folha de impressão (ficha da viatura)</h2><form id="fc">
+    <label>Cabeçalho (uma linha em cada linha)</label><textarea name="cab" rows="3">${esc(c.cab)}</textarea>
+    <label>Título da folha</label><input name="titulo" value="${esc(c.titulo)}">
+    <label>Assinaturas no fim da folha (uma em cada linha)</label><textarea name="assin" rows="3">${esc(c.assin)}</textarea>
+    <label>Texto no rodapé (opcional)</label><input name="rodape" value="${esc(c.rodape)}" placeholder="Ex.: Devolver a ficha na garagem após a missão">
+    <p class="erro" id="ec"></p><div class="acoes"><button type="button" class="sec" id="padraoF">Voltar ao padrão</button>
+      <span><button type="button" class="sec" id="verF">Ver como fica</button><button>Salvar folha</button></span></div></form></div>
+  <div class="card"><h2 style="margin-top:0">Senha do administrador</h2><form id="fs"><div class="linha"><div><label>Nova senha</label><input type="password" name="senha" autocomplete="new-password" required></div>
+    <div><label>Repita a nova senha</label><input type="password" name="senha2" autocomplete="new-password" required></div></div>
+    <p class="erro" id="es"></p><div class="acoes"><span></span><button>Trocar senha</button></div></form></div>
+  <div class="card"><h2 style="margin-top:0">Cópia de segurança</h2><p class="fraco" style="font-size:14px">Baixa um arquivo com todas as viaturas, usuários e saídas. Guarde de vez em quando, fora do servidor.</p>
+    <div class="acoes"><span></span><button class="sec" onclick="copia()">Baixar cópia</button></div></div>`;
+}
+function copia() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' }));
+  a.download = `viaturas-cmbel-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+}
+function ligarAdmin() {
+  const fc = $('#fc'), salvarF = async () => { await api('/api/config', Object.fromEntries(new FormData(fc))); await carregar(); };
+  fc.onsubmit = async (ev) => { ev.preventDefault(); try { await salvarF(); avisar('Folha de impressão salva.'); } catch (e) { $('#ec').textContent = e.message; } };
+  $('#verF').onclick = async () => { const s = dados.saidas[0]; if (!s) return avisar('Registre uma saída para ver a folha.');
+    try { await salvarF(); ficha(s.id); } catch (e) { $('#ec').textContent = e.message; } };
+  $('#padraoF').onclick = () => { for (const k in FICHA) fc.elements[k].value = FICHA[k]; };
+  $('#fs').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    if (d.senha !== d.senha2) return void ($('#es').textContent = 'As senhas não conferem.');
+    try { await api('/api/senha', { senha: d.senha }); ev.target.reset(); $('#es').textContent = ''; avisar('Senha trocada.'); } catch (e) { $('#es').textContent = e.message; } };
+}
+
+function editarUsuario(id) {
+  const u = id ? dados.usuarios.find((x) => x.id === id) : { motorista: 0 };
+  dlg.innerHTML = `<h1>${id ? 'Editar usuário' : 'Novo usuário'}</h1><form id="fu">
+    <label>Posto/graduação e nome de guerra</label><input name="nome" value="${esc(u.nome || '')}" placeholder="Ex.: Cb Silva" required>
+    <div class="linha"><div><label>Identidade</label><input name="idt" value="${esc(u.idt || '')}" inputmode="numeric"></div><div><label>Seção</label><input name="secao" value="${esc(u.secao || '')}"></div></div>
+    <label class="chave"><input type="checkbox" name="motorista" ${u.motorista ? 'checked' : ''}> <b>É motorista</b></label>
+    <p class="erro" id="eu"></p><div class="acoes">${id ? '<button type="button" class="sec verm" id="exu">Excluir</button>' : '<span></span>'}
+      <span><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Salvar</button></span></div></form>`;
+  const f = $('#fu');
+  if (id) $('#exu').onclick = async () => { if (!(await confirmar(`Excluir ${u.nome}? As saídas que já têm o nome dele continuam no histórico.`, 'Excluir', 'Não'))) return;
+    try { await api('/api/usuario-excluir', { id }); await carregar(); tela(); } catch (e) { avisar(e.message); } };
+  f.onsubmit = async (ev) => { ev.preventDefault();
+    try { await api('/api/usuario', { ...Object.fromEntries(new FormData(f)), id, motorista: f.motorista.checked }); await carregar(); dlg.close(); tela(); }
+    catch (e) { $('#eu').textContent = e.message; } };
+  dlg.open || dlg.showModal();
+}
+
+// Viaturas: fotos (várias), nome, placa e situação
+function lerFoto(arquivo) { // reduz para no máx. 1200 px (JPEG)
   return new Promise((ok, falha) => { const img = new Image();
-    img.onload = () => { const k = Math.min(1, 800 / img.width), c = document.createElement('canvas');
+    img.onload = () => { const k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src); ok(c.toDataURL('image/jpeg', 0.8)); };
     img.onerror = () => falha(new Error('Não consegui abrir essa imagem. Use uma foto JPG ou PNG.'));
     img.src = URL.createObjectURL(arquivo); });
 }
 function editarViatura(id) {
-  const v = id ? vtDe(id) : { tipo: 'sedan', disponivel: 1 };
-  let novaFoto = v.foto || '';
+  const v = id ? vtDe(id) : { tipo: 'sedan', disponivel: 1, fotos: [] };
+  const fotos = [...(v.fotos || [])];
   dlg.innerHTML = `<h1>${id ? 'Editar viatura' : 'Nova viatura'}</h1><form id="fm">
-    <img class="foto" id="pv" src="${fotoSrc(v)}" alt="">
-    <div class="linha" style="margin-bottom:12px"><button type="button" class="sec" onclick="this.form.arq.click()">Trocar foto</button><button type="button" class="sec" id="padrao">Usar foto padrão</button></div>
-    <input type="file" name="arq" accept="image/*" hidden>
-    <label>Nome da viatura</label><input name="nome" value="${esc(v.nome || '')}" placeholder="Ex.: Ambulância 2" required>
-    <div class="linha"><div><label>Categoria (foto padrão)</label><select name="tipo">${Object.entries(TIPOS).map(([k, [n]]) => `<option value="${k}" ${k === v.tipo ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <label>Fotos (a primeira é a principal, aparece na garagem e na ficha)</label><div class="fotos" id="fts"></div>
+    <button type="button" class="sec" onclick="this.form.arq.click()">Adicionar fotos</button><input type="file" name="arq" accept="image/*" multiple hidden>
+    <p></p><label>Nome da viatura</label><input name="nome" value="${esc(v.nome || '')}" placeholder="Ex.: Ambulância 2" required>
+    <div class="linha"><div><label>Categoria (foto padrão se não houver fotos)</label><select name="tipo">${Object.entries(TIPOS).map(([k, [n]]) => `<option value="${k}" ${k === v.tipo ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div><label>Placa / EB</label><input name="placa" value="${esc(v.placa || '')}"></div></div>
     <label class="chave"><input type="checkbox" name="disponivel" ${v.disponivel ? 'checked' : ''}> <b>Disponível para missões</b></label>
     <div id="mot"><label>Motivo da indisponibilidade</label><input name="motivo" value="${esc(v.motivo || '')}" placeholder="Ex.: Em manutenção, troca de pneus"></div>
     <p class="erro" id="em"></p>
-    <div class="acoes">${id ? '<button type="button" class="sec verm" id="exc">Excluir</button>' : '<span></span>'}
+    <div class="acoes">${id ? '<button type="button" class="sec verm" id="exc">Excluir viatura</button>' : '<span></span>'}
       <span><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Salvar</button></span></div></form>`;
-  const f = $('#fm'), pv = $('#pv'), padrao = () => `/img/${TIPOS[f.tipo.value][1]}`;
+  const f = $('#fm'), fts = $('#fts');
+  const desenhar = () => { fts.innerHTML = fotos.map((s, i) => `<div><img src="${esc(s)}" alt="">${i ? `<button type="button" class="sec" data-p="${i}">Principal</button>` : '<b>Principal</b><br>'}
+    <button type="button" class="sec verm" data-x="${i}">Remover</button></div>`).join('') || `<div><img src="/img/${TIPOS[f.tipo.value][1]}" alt="">Foto padrão</div>`; };
+  desenhar();
+  fts.onclick = (e) => { const { p, x } = e.target.dataset; if (p) fotos.unshift(...fotos.splice(+p, 1)); if (x) fotos.splice(+x, 1); if (p || x) desenhar(); };
+  f.tipo.onchange = desenhar;
   const mot = () => { $('#mot').hidden = f.disponivel.checked; }; mot(); f.disponivel.onchange = mot;
-  f.arq.onchange = async () => { if (!f.arq.files[0]) return;
-    try { novaFoto = await lerFoto(f.arq.files[0]); pv.src = novaFoto; $('#em').textContent = ''; } catch (e) { $('#em').textContent = e.message; } };
-  $('#padrao').onclick = () => { novaFoto = ''; pv.src = padrao(); };
-  f.tipo.onchange = () => { if (!novaFoto) pv.src = padrao(); };
-  if (id) $('#exc').onclick = async () => { if (!(await confirmar('Excluir esta viatura?'))) return;
+  f.arq.onchange = async () => {
+    try { for (const a of f.arq.files) if (fotos.length < 12) fotos.push(await lerFoto(a)); $('#em').textContent = fotos.length >= 12 ? 'Limite de 12 fotos por viatura.' : ''; }
+    catch (e) { $('#em').textContent = e.message; }
+    f.arq.value = ''; desenhar(); };
+  if (id) $('#exc').onclick = async () => { if (!(await confirmar('Excluir esta viatura? Ela sai da garagem, mas o histórico de saídas dela continua guardado.', 'Excluir', 'Não'))) return;
     try { await api('/api/viatura-excluir', { id }); await carregar(); tela(); } catch (e) { avisar(e.message); } };
-  f.onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f)); delete d.arq;
-    try { await api('/api/viatura', { ...d, id: id || '', disponivel: f.disponivel.checked, foto: novaFoto }); await carregar(); dlg.close(); tela(); }
-    catch (e) { $('#em').textContent = e.message; } };
+  f.onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f)), b = f.querySelector('button:not([type])'); delete d.arq; b.disabled = true;
+    try { await api('/api/viatura', { ...d, id: id || '', disponivel: f.disponivel.checked, fotos }); await carregar(); dlg.close(); tela(); }
+    catch (e) { $('#em').textContent = e.message; }
+    b.disabled = false; };
   dlg.open || dlg.showModal();
 }
 
@@ -308,7 +456,7 @@ function confirmar(msg, sim = 'Sim', nao = 'Não') {
 }
 const avisar = (msg) => confirmar(msg, 'OK', '');
 function creditos() {
-  dlg.innerHTML = `<h1>Feito por Zampiva</h1><p>Aplicativo de viaturas do Colégio Militar de Belém, criado por Zampiva.</p><p style="font-size:12px" class="fraco">Fotos de exemplo: VW 15.210 — André Gustavo Stumpf (CC BY 2.0); Chevrolet Spin — オーバードライブ83 (CC BY-SA 4.0); Nissan Versa — Alexander Migl (CC BY-SA 4.0); Ônibus — MCTI (CC BY 2.0); Ambulância — André Gustavo Stumpf (CC BY 2.0); Fiat Doblò — Alexander-93 (CC BY-SA 4.0); via Wikimedia Commons. Brasão do CMBEL: domínio público.</p><div class="acoes"><span></span><button onclick="dlg.close()">OK</button></div>`;
+  dlg.innerHTML = `<h1>Feito por Zampiva</h1><p>Aplicativo de viaturas do Colégio Militar de Belém, criado por Zampiva.</p><p style="font-size:12px" class="fraco">Fotos das viaturas: Sgt Rafael (CMBEL). Foto de exemplo da categoria Sedã: Nissan Versa — Alexander Migl (CC BY-SA 4.0), via Wikimedia Commons. Brasão do CMBEL: domínio público.</p><div class="acoes"><span></span><button onclick="dlg.close()">OK</button></div>`;
   dlg.open || dlg.showModal();
 }
 iniciar().catch((e) => { app.innerHTML = `<div class="card"><h1>Não consegui carregar</h1><p class="erro">${esc(e.message)}</p><button onclick="iniciar()">Tentar de novo</button></div>`; });

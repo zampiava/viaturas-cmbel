@@ -9,5 +9,6 @@ sed -e "s#\.jpg'#.jpg?v=$V'#g" -e "s#regras.js\"#regras.js?v=$V\"#" -e 's#/img/#
     -e "s#<script>#<script src=\"demo-api.js?v=$V\"></script><script>#" \
     web/index.html > docs/index.html
 cp demo-api.js web/regras.js docs/
+sed -i "s#\.jpg\`#.jpg?v=$V\`#" docs/demo-api.js
 touch docs/.nojekyll
 echo "docs/ gerado"
