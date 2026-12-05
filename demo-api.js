@@ -1,10 +1,10 @@
 // Versão de DEMONSTRAÇÃO (GitHub Pages): roda as mesmas rotas do servidor (rotas.js) dentro do navegador.
 // ponytail: dados e senhas só neste aparelho (localStorage, senhas sem hash); para uso real, rode o server.js na intranet.
 (() => {
-  const K = 'viaturas-demo-v5';
+  const K = 'viaturas-demo-v6';
   let db; try { db = JSON.parse(localStorage.getItem(K)); } catch {}
   if (!db?.saidas) {
-    db = bancoNovo((n) => `img/${n}.jpg`);
+    db = bancoNovo((n) => `img/${n}`);
     const dia = (d, h) => { const x = new Date(); x.setDate(x.getDate() + d); x.setHours(h, 0, 0, 0); return +x; };
     const agora = new Date(); agora.setMinutes(0, 0, 0); const t = +agora, H = 36e5;
     Object.assign(db.viaturas.find((v) => v.id === 'versa'), { disponivel: 0, motivo: 'Em manutenção (exemplo)' });

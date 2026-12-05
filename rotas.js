@@ -5,12 +5,12 @@
 const HORA = 36e5, DIA = 24 * HORA;
 const txt = (v, n = 200) => String(v ?? '').trim().slice(0, n);
 
-// Banco novo: a frota do CMBEL. foto(n) diz onde fica a imagem n.
+// Banco novo: a frota do CMBEL. foto(n) diz onde fica o arquivo n (com extensão).
 globalThis.bancoNovo = (foto) => ({
   seq: 1, useq: 1, senhaAdm: '', sessoes: {}, config: { codigo: '123', ficha: {} }, usuarios: [], saidas: [],
-  viaturas: [['onibus', 'Ônibus', 'onibus', 'onibus onibus-frente'], ['ambulancia', 'Ambulância nova', 'ambulancia', 'ambulancia ambulancia-frente'],
-    ['ambulancia2', 'Ambulância antiga', 'ambulancia', 'ambulancia-antiga ambulancia-antiga-frente'], ['doblo', 'Fiat Doblò', 'doblo', 'doblo'],
-    ['5ton', 'Caminhão 5 Ton', 'caminhao', '5ton'], ['spin', 'Chevrolet Spin', 'van', 'spin spin-frente'], ['versa', 'Nissan Versa', 'sedan', '']]
+  viaturas: [['onibus', 'Ônibus', 'onibus', 'onibus.jpg onibus-frente.jpg'], ['ambulancia', 'Ambulância nova', 'ambulancia', 'ambulancia-capa.png ambulancia.jpg ambulancia-frente.jpg'],
+    ['ambulancia2', 'Ambulância antiga', 'ambulancia', 'ambulancia-antiga-capa.png ambulancia-antiga.jpg ambulancia-antiga-frente.jpg'], ['doblo', 'Fiat Doblò', 'doblo', 'doblo-capa.png doblo.jpg'],
+    ['5ton', 'Caminhão 5 Ton', 'caminhao', '5ton-capa.png 5ton.jpg'], ['spin', 'Chevrolet Spin', 'van', 'spin-capa.png spin.jpg spin-frente.jpg'], ['versa', 'Nissan Versa', 'sedan', '']]
     .map(([id, nome, tipo, f]) => ({ id, nome, tipo, placa: '', disponivel: 1, motivo: null, fotos: f.split(' ').filter(Boolean).map(foto), itens: ITENS_TIPICOS[id] || {} })),
 });
 // Características típicas desses modelos (a Fiscalização confere e corrige em Editar viatura).

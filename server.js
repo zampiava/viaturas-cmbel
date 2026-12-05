@@ -14,7 +14,7 @@ const ARQ = process.env.DB_PATH || path.join(DIR, 'data/viaturas.json');
 const FOTOS = path.join(DIR, 'data/fotos');
 fs.mkdirSync(FOTOS, { recursive: true });
 
-let db = fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, 'utf8')) : bancoNovo((n) => `/img/${n}.jpg`);
+let db = fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, 'utf8')) : bancoNovo((n) => `/img/${n}`);
 // ponytail: um arquivo JSON basta para a frota de um quartel; grava inteiro a cada mudança (troque por banco de dados se passar de milhares de saídas por mês)
 const gravar = () => { fs.writeFileSync(`${ARQ}.tmp`, JSON.stringify(db)); fs.renameSync(`${ARQ}.tmp`, ARQ); };
 gravar();
