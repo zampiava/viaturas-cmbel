@@ -146,8 +146,8 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796482611"></script>
-<script src="rotas.js?v=1796482611"></script><script src="demo-api.js?v=1796482611"></script><script>
+<script src="regras.js?v=1796482984"></script>
+<script src="rotas.js?v=1796482984"></script><script src="demo-api.js?v=1796482984"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -164,8 +164,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796482611'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796482611'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796482611'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796482611'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796482611'], sedan: ['Sedã', 'versa.jpg?v=1796482611'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796482984'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796482984'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796482984'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796482984'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796482984'], sedan: ['Sedã', 'versa.jpg?v=1796482984'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
@@ -607,7 +607,7 @@ function entrarAdm() {
   dlg.innerHTML = `<h1>${nova ? 'Criar a senha do administrador' : 'Entrar como administrador'}</h1>
     <p class="fraco">${nova ? 'Ainda não há senha. Quem souber a senha criada agora poderá aprovar pedidos e mudar viaturas, fotos, pessoas e a folha de impressão.' : 'Para a Fiscalização Administrativa: aprovar pedidos e cuidar das viaturas e das pessoas.'}</p>
     <form id="fa"><label>Senha do administrador</label><input type="password" name="senha" autocomplete="${nova ? 'new-password' : 'current-password'}" required autofocus>
-    ${nova ? '<label>Repita a senha</label><input type="password" name="senha2" autocomplete="new-password" required><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>' : ''}
+    ${nova ? '<label>Repita a senha</label><input type="password" name="senha2" autocomplete="new-password" required><p class="nota fraco">Pelo menos 4 caracteres.</p>' : ''}
     <p class="erro" id="ea"></p><div class="acoes"><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Entrar</button></div></form>`;
   $('#fa').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
     if (nova && d.senha !== d.senha2) return void ($('#ea').textContent = 'As duas senhas não estão iguais.');
@@ -648,7 +648,7 @@ function ajustes() {
   return `<div class="card"><h2 style="margin-top:0">Senha de primeiro acesso</h2><p class="fraco nota">É a senha que a pessoa usa só para criar a conta. Hoje: <b>${esc(dados.codigo)}</b>.</p>
     <form id="fcod" class="linha"><input name="codigo" value="${esc(dados.codigo)}" required style="margin:0"><button style="flex:0 0 auto">Salvar</button></form></div>
   <div class="card"><h2 style="margin-top:0">Senha do administrador</h2><form id="fs"><div class="linha"><div><label>Nova senha</label><input type="password" name="senha" autocomplete="new-password" required></div>
-    <div><label>Repita a nova senha</label><input type="password" name="senha2" autocomplete="new-password" required></div></div><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>
+    <div><label>Repita a nova senha</label><input type="password" name="senha2" autocomplete="new-password" required></div></div><p class="nota fraco">Pelo menos 4 caracteres.</p>
     <p class="erro" id="es"></p><div class="acoes"><span></span><button>Trocar senha</button></div></form></div>
   <div class="card"><h2 style="margin-top:0">Checklist de saída</h2><p class="fraco nota">O motorista marca cada item antes de sair. Um item em cada linha. Deixe vazio para não pedir checklist.</p>
     <form id="fck"><textarea name="checklist" rows="5">${esc(dados.checklist.join('\n'))}</textarea>

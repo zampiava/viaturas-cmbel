@@ -34,6 +34,7 @@ Hoje, pelo link de demonstração, cada aparelho guarda os próprios dados.
 - Copie a pasta `data` todo dia para outro lugar (ou use **Ajustes → Baixar cópia** no app).
 - Para atualizar o app, troque `server.js`, `rotas.js` e `web` e reinicie. A pasta `data` não muda.
 - As senhas ficam guardadas só como hash (scrypt). Errou a senha, a resposta demora 1 s.
+- Esqueceu a senha do administrador? Pare o servidor, abra `data/viaturas.json`, deixe `"senhaAdm": ""` e inicie de novo. No próximo acesso, a engrenagem pede para criar outra senha.
 
 ## Atenção
 - O app usa HTTP simples. Se a intranet tiver certificado, coloque um proxy HTTPS (IIS, nginx) na frente.

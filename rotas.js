@@ -7,7 +7,7 @@ const txt = (v, n = 200) => String(v ?? '').trim().slice(0, n);
 
 // Banco novo: a frota do CMBEL. foto(n) diz onde fica o arquivo n (com extensão).
 globalThis.bancoNovo = (foto) => ({
-  seq: 1, useq: 1, senhaAdm: '', sessoes: {}, config: { codigo: '123', ficha: {} }, usuarios: [], saidas: [],
+  seq: 1, useq: 1, senhaAdm: '', admZerada: 1, sessoes: {}, config: { codigo: '123', ficha: {} }, usuarios: [], saidas: [],
   viaturas: [['onibus', 'Ônibus', 'onibus', 'onibus.jpg onibus-frente.jpg'], ['ambulancia', 'Ambulância nova', 'ambulancia', 'ambulancia-capa.png ambulancia.jpg ambulancia-frente.jpg'],
     ['ambulancia2', 'Ambulância antiga', 'ambulancia', 'ambulancia-antiga-capa.png ambulancia-antiga.jpg ambulancia-antiga-frente.jpg'], ['doblo', 'Fiat Doblò', 'doblo', 'doblo-capa.png doblo.jpg'],
     ['5ton', 'Caminhão 5 Ton', 'caminhao', '5ton-capa.png 5ton.jpg'], ['spin', 'Chevrolet Spin', 'van', 'spin-capa.png spin.jpg spin-frente.jpg'], ['versa', 'Nissan Versa', 'sedan', '']]
@@ -28,6 +28,8 @@ const PERFIL = ['posto', 'guerra', 'nome_completo', 'idt', 'divisao', 'secao'];
 globalThis.rotaApi = (db, r, b, h, x) => {
   const agora = x.agora, rota = r.split(' ')[1];
   for (const [t, s] of Object.entries(db.sessoes)) if (agora - s.em > (s.adm ? 12 * HORA : 30 * DIA)) delete db.sessoes[t]; // sessões vencem
+  if (!db.admZerada) { // uma vez só: apaga a senha de administrador antiga para criar outra no próximo acesso
+    db.senhaAdm = ''; db.admZerada = 1; for (const [t, s] of Object.entries(db.sessoes)) if (s.adm) delete db.sessoes[t]; }
   const adm = !!db.sessoes[h.admin]?.adm, sUser = db.sessoes[h.token];
   const eu = sUser && !sUser.adm ? db.usuarios.find((u) => u.id === sUser.uid) : null;
   const ok = (o = {}) => [200, o], erro = (c, m) => [c, { erro: m }];
@@ -81,12 +83,12 @@ globalThis.rotaApi = (db, r, b, h, x) => {
 
   // Administrador
   if (r === 'POST /api/admin-entrar') {
-    if (!db.senhaAdm) { const e = senhaFraca(b.senha); if (e) return erro(400, e); db.senhaAdm = x.hash(b.senha); }
+    if (!db.senhaAdm) { const e = senhaAdmFraca(b.senha); if (e) return erro(400, e); db.senhaAdm = x.hash(b.senha); }
     else if (!x.confere(b.senha, db.senhaAdm)) return erro(403, 'Senha incorreta.');
     return ok({ token: sessao({ adm: 1 }) });
   }
   if (r === 'POST /api/senha') {
-    const e = senhaFraca(b.senha); if (e) return erro(400, e);
+    const e = senhaAdmFraca(b.senha); if (e) return erro(400, e);
     db.senhaAdm = x.hash(b.senha); return ok();
   }
   if (r === 'POST /api/config') {

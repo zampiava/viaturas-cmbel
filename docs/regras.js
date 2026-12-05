@@ -49,6 +49,9 @@ globalThis.validarRetorno = (s, r) => {
   return null;
 };
 
+// Senha do administrador: só a Fiscalização usa, basta ter 4 caracteres ou mais.
+globalThis.senhaAdmFraca = (s) => String(s ?? '').length < 4 ? 'A senha do administrador precisa ter pelo menos 4 caracteres.' : null;
+
 globalThis.senhaFraca = (s) => { const t = String(s ?? '');
   return t.length < 8 || !/[a-zA-Z]/.test(t) || !/\d/.test(t) ? 'A senha precisa ter pelo menos 8 caracteres, com letras e números.' : null; };
 
