@@ -145,8 +145,8 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796481197"></script>
-<script src="rotas.js?v=1796481197"></script><script src="demo-api.js?v=1796481197"></script><script>
+<script src="regras.js?v=1796481281"></script>
+<script src="rotas.js?v=1796481281"></script><script src="demo-api.js?v=1796481281"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -163,8 +163,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796481197'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796481197'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796481197'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796481197'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796481197'], sedan: ['Sedã', 'versa.jpg?v=1796481197'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796481281'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796481281'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796481281'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796481281'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796481281'], sedan: ['Sedã', 'versa.jpg?v=1796481281'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
@@ -386,7 +386,7 @@ function garagem() {
   ${busca ? `<div class="periodo"><div><b>Viaturas para esse horário</b>${fmt(busca.a)} → ${fmt(busca.b)}</div><button onclick="busca=null;tela(false)">Ver situação de agora</button></div>`
     : `<div class="titulo"><h1>Conheça a nossa frota</h1><p class="fraco">${conta(([v, s]) => v.disponivel && s.cls !== 'missao')} de ${sits.length} viaturas disponíveis agora</p></div>`}
   ${adm() ? '<div class="topo"><h2 style="margin:0">Viaturas</h2><button class="sec" onclick="formSaida()">Registrar saída direto</button></div>' : ''}
-  <div class="chips">${[['', 'Todas'], ...Object.entries(TIPOS)].map(([k, [n]]) => `<button type="button" class="${filtroTipo === k ? 'on' : ''}" onclick="filtroTipo='${k}';tela(false)">${n}</button>`).join('')}<button type="button" class="${soLivres ? 'on' : ''}" onclick="soLivres=!soLivres;tela(false)">✓ Só disponíveis</button></div>
+  <div class="chips">${[['', ['Todas']], ...Object.entries(TIPOS)].map(([k, [n]]) => `<button type="button" class="${filtroTipo === k ? 'on' : ''}" onclick="filtroTipo='${k}';tela(false)">${n}</button>`).join('')}<button type="button" class="${soLivres ? 'on' : ''}" onclick="soLivres=!soLivres;tela(false)">✓ Só disponíveis</button></div>
   ${busca ? '' : `<div class="passos"><div><b>1 · Escolha</b><span>Diga quando sai e quando volta e veja as viaturas livres.</span></div><div><b>2 · Peça</b><span>Toque em “Sair com esta viatura” e preencha destino e missão.</span></div><div><b>3 · Acompanhe</b><span>A Fiscalização aprova e você acompanha em Meus pedidos.</span></div></div>`}
   ${lista.length ? cartoes(lista, '', true) : '<div class="vazio">Nenhuma viatura nessa categoria agora.<br>Toque em <b>Todas</b> para ver a frota completa.</div>'}`;
 }

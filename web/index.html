@@ -386,7 +386,7 @@ function garagem() {
   ${busca ? `<div class="periodo"><div><b>Viaturas para esse horário</b>${fmt(busca.a)} → ${fmt(busca.b)}</div><button onclick="busca=null;tela(false)">Ver situação de agora</button></div>`
     : `<div class="titulo"><h1>Conheça a nossa frota</h1><p class="fraco">${conta(([v, s]) => v.disponivel && s.cls !== 'missao')} de ${sits.length} viaturas disponíveis agora</p></div>`}
   ${adm() ? '<div class="topo"><h2 style="margin:0">Viaturas</h2><button class="sec" onclick="formSaida()">Registrar saída direto</button></div>' : ''}
-  <div class="chips">${[['', 'Todas'], ...Object.entries(TIPOS)].map(([k, [n]]) => `<button type="button" class="${filtroTipo === k ? 'on' : ''}" onclick="filtroTipo='${k}';tela(false)">${n}</button>`).join('')}<button type="button" class="${soLivres ? 'on' : ''}" onclick="soLivres=!soLivres;tela(false)">✓ Só disponíveis</button></div>
+  <div class="chips">${[['', ['Todas']], ...Object.entries(TIPOS)].map(([k, [n]]) => `<button type="button" class="${filtroTipo === k ? 'on' : ''}" onclick="filtroTipo='${k}';tela(false)">${n}</button>`).join('')}<button type="button" class="${soLivres ? 'on' : ''}" onclick="soLivres=!soLivres;tela(false)">✓ Só disponíveis</button></div>
   ${busca ? '' : `<div class="passos"><div><b>1 · Escolha</b><span>Diga quando sai e quando volta e veja as viaturas livres.</span></div><div><b>2 · Peça</b><span>Toque em “Sair com esta viatura” e preencha destino e missão.</span></div><div><b>3 · Acompanhe</b><span>A Fiscalização aprova e você acompanha em Meus pedidos.</span></div></div>`}
   ${lista.length ? cartoes(lista, '', true) : '<div class="vazio">Nenhuma viatura nessa categoria agora.<br>Toque em <b>Todas</b> para ver a frota completa.</div>'}`;
 }
