@@ -104,7 +104,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .fpts{display:flex;gap:10px;justify-content:center;margin:2px 0 8px}.fpts i{width:12px;height:12px;border-radius:50%;border:1.5px solid #bbb;cursor:pointer}.fpts i.on{background:#7ed957;border-color:#7ed957}
 .trilho .st{justify-content:center}.trilho .acao{width:100%;max-width:420px;margin-top:10px}.trilho .acao .grande{background:none;color:#0a7a3d;border:1.5px solid #0a7a3d;border-radius:6px;text-transform:uppercase;font-weight:500;letter-spacing:.02em}.trilho .link{text-decoration:underline;color:var(--txt)}
 .frota .seta{z-index:2;top:143px;width:52px;height:52px;background:var(--painel);color:#0a7a3d;border:2px solid #7ed957;font-size:30px}.frota .seta.esq{left:14px}.frota .seta.dir{right:14px}
-.pontos{display:flex;justify-content:center;gap:6px;margin:-6px 0 10px}.pontos i{width:7px;height:7px;border-radius:50%;background:var(--borda)}.pontos i.on{background:var(--azul);width:18px;border-radius:99px}
+.pontos{display:flex;justify-content:center;gap:6px;margin:12px 0 10px}.pontos i{width:7px;height:7px;border-radius:50%;background:var(--borda)}.pontos i.on{background:var(--azul);width:18px;border-radius:99px}
 /* Características com ícones */
 .itens{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0 4px;text-align:left;font-size:14px;width:100%}
 .itens span{display:flex;align-items:center;gap:8px}.itens svg{width:22px;height:22px;flex:none;color:var(--azul)}.trilho .itens{font-size:13px;color:#333}.trilho .itens svg{color:#0a7a3d}
@@ -125,7 +125,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
-  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 54px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
+  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
   .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
@@ -137,8 +137,8 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796479596"></script>
-<script src="rotas.js?v=1796479596"></script><script src="demo-api.js?v=1796479596"></script><script>
+<script src="regras.js?v=1796479670"></script>
+<script src="rotas.js?v=1796479670"></script><script src="demo-api.js?v=1796479670"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -155,8 +155,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796479596'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796479596'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796479596'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796479596'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796479596'], sedan: ['Sedã', 'versa.jpg?v=1796479596'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796479670'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796479670'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796479670'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796479670'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796479670'], sedan: ['Sedã', 'versa.jpg?v=1796479670'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };

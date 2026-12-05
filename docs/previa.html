@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Prévia</title>
-<script src="rotas.js?v=1796479596"></script><script src="demo-api.js?v=1796479596"></script>
+<script src="rotas.js?v=1796479670"></script><script src="demo-api.js?v=1796479670"></script>
 <script>// Página temporária: cria uma conta de teste só neste aparelho e abre a garagem.
 fetch('/api/cadastro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ posto: 'Sd', guerra: 'Teste', nome_completo: 'Conta de Teste', idt: String(Date.now()).slice(-10), divisao: 'Div', secao: 'Seç', codigo: '123', senha: 'teste1234' }) })
-  .then((r) => r.json()).then((j) => { if (!j.token) return document.write(JSON.stringify(j)); localStorage.setItem('conta', j.token); location.replace('index.html?v=1796479596'); });
+  .then((r) => r.json()).then((j) => { if (!j.token) return document.write(JSON.stringify(j)); localStorage.setItem('conta', j.token); location.replace('index.html?v=1796479670'); });
 </script>
