@@ -12,7 +12,7 @@
         ['ambulancia2', 'Ambulância antiga', 'ambulancia', 1, 'ambulancia-antiga ambulancia-antiga-frente'], ['doblo', 'Fiat Doblò', 'doblo', 1, 'doblo'],
         ['5ton', 'Caminhão 5 Ton', 'caminhao', 1, '5ton'], ['spin', 'Chevrolet Spin', 'van', 1, 'spin spin-frente'], ['versa', 'Nissan Versa', 'sedan', 0, '']]
         .map(([id, nome, tipo, disponivel, f]) => ({ id, nome, tipo, placa: '', disponivel, motivo: disponivel ? null : 'Em manutenção (exemplo)',
-          fotos: f.split(' ').filter(Boolean).map((n) => `img/${n}.jpg?v=1796470611`) })),
+          fotos: f.split(' ').filter(Boolean).map((n) => `img/${n}.jpg?v=1796470802`) })),
       usuarios: [{ id: 1, nome: 'Cb EXEMPLO', idt: '0000000000', secao: 'Garagem', motorista: 1 }, { id: 2, nome: '3º Sgt EXEMPLO', idt: '0000000001', secao: 'Garagem', motorista: 1 },
         { id: 3, nome: '2º Ten EXEMPLO', idt: '', secao: 'Aprovisionamento', motorista: 0 }],
       saidas: [
