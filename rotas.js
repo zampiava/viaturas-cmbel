@@ -43,12 +43,13 @@ globalThis.rotaApi = (db, r, b, h, x) => {
   const checar = (u, id) => !u.posto || !u.guerra ? 'Preencha o posto ou graduação e o nome de guerra.'
     : !u.nome_completo ? 'Preencha o nome completo.' : !u.idt ? 'Preencha a identidade (só os números).'
     : db.usuarios.some((o) => o.idt === u.idt && o.id !== id) ? 'Já existe uma conta com essa identidade. Use "Entrar".' : null;
-  const senhaBoa = (s) => String(s || '').length < 4 ? 'A senha precisa ter pelo menos 4 caracteres.' : String(s) === codigo() ? 'Escolha uma senha diferente da senha de primeiro acesso.' : null;
+  const senhaBoa = (s) => senhaFraca(s) || (String(s) === codigo() ? 'Escolha uma senha diferente da senha de primeiro acesso.' : null);
+  const checklist = () => db.config.checklist ?? CHECKLIST_PADRAO;
 
   if (r === 'GET /api/dados') return ok({
     viaturas: db.viaturas, saidas: [...db.saidas].sort((a, c) => c.saida - a.saida),
     usuarios: db.usuarios.map((u) => pub(u, adm)).sort((a, c) => a.guerra.localeCompare(c.guerra)),
-    ficha: db.config.ficha || {}, codigo: adm ? codigo() : undefined, temSenhaAdm: !!db.senhaAdm, eu: eu ? pub(eu, true) : null, admin: adm, agora });
+    ficha: db.config.ficha || {}, checklist: checklist(), codigo: adm ? codigo() : undefined, temSenhaAdm: !!db.senhaAdm, eu: eu ? pub(eu, true) : null, admin: adm, agora });
 
   // Contas
   if (r === 'POST /api/cadastro') {
@@ -80,16 +81,17 @@ globalThis.rotaApi = (db, r, b, h, x) => {
 
   // Administrador
   if (r === 'POST /api/admin-entrar') {
-    if (!db.senhaAdm) { if (String(b.senha || '').length < 4) return erro(400, 'A senha precisa ter pelo menos 4 caracteres.'); db.senhaAdm = x.hash(b.senha); }
+    if (!db.senhaAdm) { const e = senhaFraca(b.senha); if (e) return erro(400, e); db.senhaAdm = x.hash(b.senha); }
     else if (!x.confere(b.senha, db.senhaAdm)) return erro(403, 'Senha incorreta.');
     return ok({ token: sessao({ adm: 1 }) });
   }
   if (r === 'POST /api/senha') {
-    if (String(b.senha || '').length < 4) return erro(400, 'A senha precisa ter pelo menos 4 caracteres.');
+    const e = senhaFraca(b.senha); if (e) return erro(400, e);
     db.senhaAdm = x.hash(b.senha); return ok();
   }
   if (r === 'POST /api/config') {
     if (b.codigo !== undefined) { const c = txt(b.codigo, 30); if (c.length < 3) return erro(400, 'A senha de primeiro acesso precisa ter pelo menos 3 caracteres.'); db.config.codigo = c; }
+    if (b.checklist !== undefined) db.config.checklist = String(b.checklist).split('\n').map((t) => t.trim().slice(0, 80)).filter(Boolean).slice(0, 20);
     if (b.ficha) db.config.ficha = Object.fromEntries(['cab', 'titulo', 'assin', 'rodape'].map((k) => [k, txt(b.ficha[k], 500)]));
     return ok();
   }
@@ -111,10 +113,11 @@ globalThis.rotaApi = (db, r, b, h, x) => {
       if (adm) { // o administrador também corrige saídas que já voltaram
         const ret = b.retorno ? Number(b.retorno) : null;
         if (ret && ret < s.saida) return erro(409, 'O retorno precisa ser depois da saída.');
-        Object.assign(s, { retorno: ret, km_retorno: txt(b.km_retorno, 20), obs_retorno: txt(b.obs_retorno, 500) });
+        Object.assign(s, montarPartida(b), montarRetorno(b));
       }
       Object.assign(saida, s); return ok({ id: saida.id, status: saida.status });
     }
+    if (adm) Object.assign(s, montarPartida(b)); // o administrador já anota km, tanque e checklist se quiser
     const nova = { ...s, id: db.seq++, status: adm ? 'aprovada' : 'pendente', usuario: eu?.id ?? null, retorno: null, km_retorno: '', obs_retorno: '',
       criado: agora, decidido: adm ? agora : null };
     db.saidas.push(nova); return ok({ id: nova.id, status: nova.status });
@@ -124,10 +127,16 @@ globalThis.rotaApi = (db, r, b, h, x) => {
     Object.assign(saida, { decidido: agora }, r.endsWith('aprovar') ? { status: 'aprovada' } : { status: 'recusada', cancelado: agora, motivo_recusa: txt(b.motivo, 300) });
     return ok();
   }
+  if (r === 'POST /api/partida') { // conferência na hora de sair: km, tanque e checklist
+    if (!adm && !dono) return erro(403, 'Só quem pediu ou a Fiscalização confere a saída.');
+    if (!saida || saida.status !== 'aprovada' || saida.cancelado || saida.retorno) return erro(409, 'Só dá para conferir uma saída aprovada que ainda não voltou.');
+    const p = montarPartida(b), e = validarPartida(p, checklist()); if (e) return erro(409, e);
+    Object.assign(saida, p, { partida: agora }); return ok();
+  }
   if (r === 'POST /api/retorno') {
     if (!adm && !dono) return erro(403, 'Só quem pediu ou a Fiscalização registra o retorno.');
     if (saida?.status === 'pendente') return erro(409, 'Este pedido ainda não foi aprovado.');
-    const ret = { retorno: Number(b.retorno), km_retorno: txt(b.km_retorno, 20), obs_retorno: txt(b.obs_retorno, 500) };
+    const ret = montarRetorno(b);
     const e = validarRetorno(saida, ret); if (e) return erro(409, e);
     Object.assign(saida, ret); return ok();
   }
@@ -145,7 +154,8 @@ globalThis.rotaApi = (db, r, b, h, x) => {
     const nome = txt(b.nome, 60), disp = b.disponivel ? 1 : 0, motivo = txt(b.motivo);
     if (!nome || !TIPOS.includes(b.tipo)) return erro(400, 'Informe o nome da viatura.');
     if (!disp && !motivo) return erro(400, 'Informe o motivo da indisponibilidade.');
-    const v = { id: b.id || `vt${agora.toString(36)}`, nome, tipo: b.tipo, placa: txt(b.placa, 12), disponivel: disp, motivo: disp ? null : motivo, fotos: x.fotos(b.fotos), itens: itens(b.itens) };
+    const v = { id: b.id || `vt${agora.toString(36)}`, nome, tipo: b.tipo, placa: txt(b.placa, 12), disponivel: disp, motivo: disp ? null : motivo, fotos: x.fotos(b.fotos), itens: itens(b.itens),
+      rev_cada: parseInt(b.rev_cada, 10) || 0, rev_km: parseInt(b.rev_km, 10) || 0, lic_venc: /^\d{4}-\d\d-\d\d$/.test(b.lic_venc || '') ? b.lic_venc : '' };
     const i = db.viaturas.findIndex((o) => o.id === v.id); i >= 0 ? (db.viaturas[i] = v) : db.viaturas.push(v);
     return ok();
   }

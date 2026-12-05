@@ -108,7 +108,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 /* Características com ícones */
 .itens{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0 4px;text-align:left;font-size:14px;width:100%}
 .itens span{display:flex;align-items:center;gap:8px}.itens svg{width:22px;height:22px;flex:none;color:var(--azul)}.trilho .itens{font-size:13px;color:#333}.trilho .itens svg{color:#0a7a3d}
-.marcas{display:flex;flex-wrap:wrap;gap:0 18px}.linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.marcas{display:flex;flex-wrap:wrap;gap:0 18px}.marcas.col{flex-direction:column}.marcas.col .chave{margin:2px 0 10px}.aviso{font-size:13px;font-weight:600;color:var(--laranja);margin-top:4px}.aviso.grave{color:var(--verm)}.linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 /* Ficha da viatura: aparece na tela e sai igual na impressão / PDF */
 .ficha{background:#fff;color:#000;border-radius:6px;padding:28px 32px;box-shadow:var(--sombra);max-width:800px;margin:0 auto;font-size:14px;line-height:1.35}
 .ficha .cab{display:grid;grid-template-columns:64px 1fr 120px;gap:14px;align-items:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px}
@@ -182,6 +182,12 @@ const nomeVt = (id) => { const v = vtDe(id); return v ? v.nome + (v.placa ? ` ·
 const linhas = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 const pendentes = () => dados.saidas.filter((s) => s.status === 'pendente' && !s.cancelado).sort((a, b) => a.saida - b.saida);
 const meus = () => dados.saidas.filter((s) => eu() && s.usuario === eu().id);
+const avisos = () => adm() ? ativas().flatMap((v) => avisosViatura(v, dados.saidas, dados.agora).map((a) => ({ ...a, v }))) : [];
+const linhasAviso = (v) => avisosViatura(v, dados.saidas, dados.agora).map((a) => `<div class="aviso ${a.grave ? 'grave' : ''}">🔧 ${esc(a.txt)}</div>`).join('');
+const kmRod = (s) => s.km_retorno && s.km_saida ? s.km_retorno - s.km_saida : '';
+const selComb = (n, v) => `<select name="${n}"><option value="">—</option>${COMBUSTIVEL.map((c) => `<option ${c === v ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
+const marcar = (s = {}) => dados.checklist.map((t) => `<label class="chave"><input type="checkbox" data-c="${esc(t)}" ${s.check?.[t] ? 'checked' : ''}> ${esc(t)}</label>`).join('');
+const lerCheck = (f) => Object.fromEntries([...f.querySelectorAll('[data-c]')].map((c) => [c.dataset.c, c.checked ? 1 : 0]));
 const novidades = () => meus().filter((s) => s.decidido > +lido(`visto-${eu().id}`)).length;
 
 async function carregar() {
@@ -195,13 +201,13 @@ async function iniciar() { await carregar(); tela(); }
 const dica = (id, html) => lido(`dica-${id}`) ? '' : `<div class="dica"><span>💡</span><div>${html}</div><button type="button" aria-label="Fechar dica" onclick="guarda('dica-${id}','1');this.parentNode.remove()">×</button></div>`;
 
 function cabecalho() {
-  const n = adm() ? pendentes().length : 0;
+  const n = adm() ? pendentes().length + avisos().length : 0;
   document.title = n ? `(${n}) Viaturas CMBEL` : 'Viaturas CMBEL';
   const ini = eu() ? (eu().guerra || eu().nome).trim().slice(0, 2).toUpperCase() : '';
   const pus = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } }; // só redesenha se mudou (não fecha o menu aberto)
   pus($('#heu'), eu() ? `<details class="menu"><summary title="Meu perfil e sair"><span class="ini">${esc(ini)}</span><span>${esc(eu().nome)}</span></summary>
     <div><button onclick="this.closest('details').open=false;aba='perfil';tela()">👤 Meu perfil</button><button class="verm" onclick="sairConta()">↩ Sair da conta</button></div></details>` : '');
-  pus($('#hadm'), dados || adm() ? `<button class="icone" onclick="${adm() ? "aba='painel';tela()" : 'entrarAdm()'}" title="Administração" aria-label="Administração">⚙️${n ? `<span class="badge">${n}</span>` : ''}</button>` : '');
+  pus($('#hadm'), dados || adm() ? `<button class="icone" onclick="${adm() ? "aba='painel';tela()" : 'entrarAdm()'}" title="Administração${n ? ': pedidos e avisos de manutenção' : ''}" aria-label="Administração">⚙️${n ? `<span class="badge">${n}</span>` : ''}</button>` : '');
 }
 function tela(rolar = true) {
   cabecalho();
@@ -244,7 +250,7 @@ function telaEntrar() {
         <label>Senha de primeiro acesso</label><input type="password" name="codigo" autocomplete="off" required autofocus>
         <p class="nota">A Fiscalização Administrativa informa essa senha. Ela serve só para criar a conta.</p>
         <label>Crie sua senha</label><input type="password" name="senha" autocomplete="new-password" required>
-        <label>Repita sua senha</label><input type="password" name="senha2" autocomplete="new-password" required>
+        <label>Repita sua senha</label><input type="password" name="senha2" autocomplete="new-password" required><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>
         <p class="erro" id="ee"></p><button class="grande">Criar conta e entrar</button>
         <button type="button" class="sec grande" onclick="modo='criar';tela()">Voltar</button></form>`;
   return `<div class="entrar">${topo}<div class="card">${seg}${corpo}</div>
@@ -268,7 +274,7 @@ function ligarEntrar() {
 function novaSenha() {
   dlg.innerHTML = `<h1>Crie sua nova senha</h1><p class="fraco">Sua senha foi zerada pela Fiscalização. Escolha uma nova para continuar.</p>
     <form id="fn"><label>Nova senha</label><input type="password" name="nova" autocomplete="new-password" required autofocus>
-    <label>Repita a nova senha</label><input type="password" name="nova2" autocomplete="new-password" required>
+    <label>Repita a nova senha</label><input type="password" name="nova2" autocomplete="new-password" required><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>
     <p class="erro" id="en"></p><div class="acoes"><span></span><button>Salvar senha</button></div></form>`;
   dlg.oncancel = (e) => e.preventDefault();
   $('#fn').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
@@ -325,7 +331,7 @@ function cartoes(lista, nova, carrossel) { // admin: editar; usuário: pedir. Fo
     return `<div class="vt ${v.disponivel ? '' : 'off'}" data-id="${v.id}">${carrossel ? '' : nome}
     <div class="palco"><img src="${fotoSrc(v)}" alt="" onclick="detalhe('${v.id}')"></div>
     ${carrossel && fotosDe(v).length > 1 ? `<div class="fpts">${fotosDe(v).map((f, i) => `<i class="${i ? '' : 'on'}" onclick="verFoto(this,'${esc(f)}')"></i>`).join('')}</div>` : ''}${carrossel ? nome : ''}
-    <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${s.s && s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}
+    <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${s.s && s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}${adm() ? linhasAviso(v) : ''}
     ${carrossel ? itens(v) : ''}<div class="acao">${adm() ? `<button class="grande" onclick="editarViatura('${v.id}')">Editar viatura</button>`
       : v.disponivel && s.cls !== 'ocupada' ? `<button class="grande" onclick="formSaida('${v.id}')">Sair com esta viatura</button>` : ''}
     <button class="link" onclick="detalhe('${v.id}')">Ver detalhes</button></div></div>`; }).join('')}${nova || ''}`;
@@ -406,13 +412,15 @@ function formSaida(vt = '', id) {
       <div><label>Seção</label><input name="secao"></div></div>
     <div class="linha"><div><label>Motorista</label><input name="motorista" list="dl-m" placeholder="Escolha ou escreva" required></div>
       <div><label>Identidade do motorista</label><input name="motorista_idt" inputmode="numeric"></div></div>
-    ${adm() ? '<label>Km na saída</label><input name="km_saida" inputmode="numeric">' : ''}
+    ${adm() ? `<h2>Conferência na saída</h2><div class="linha"><div><label>Km na saída</label><input name="km_saida" inputmode="numeric"></div>
+      <div><label>Combustível na saída</label>${selComb('comb_saida', s.comb_saida)}</div></div>${dados.checklist.length ? `<div class="marcas col">${marcar(s)}</div>` : ''}
+      <label>Observações da saída</label><input name="obs_saida">` : ''}
     ${comRetorno ? `<h2>Retorno</h2><div class="linha"><div><label>Data e hora do retorno</label><input type="datetime-local" name="retorno"></div>
-      <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric"></div></div><label>Alterações</label><textarea name="obs_retorno" rows="2"></textarea>` : ''}
+      <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric"></div><div><label>Combustível no retorno</label>${selComb('comb_retorno', s.comb_retorno)}</div></div><label>Alterações</label><textarea name="obs_retorno" rows="2"></textarea>` : ''}
     <p class="erro" id="e"></p>
     <div class="acoes"><button type="button" class="sec" onclick="tela()">Cancelar</button><button>${id ? 'Salvar' : adm() ? 'Registrar saída e gerar ficha' : 'Pedir a viatura'}</button></div></form></div>`;
   const f = $('#f');
-  for (const k of ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida', 'km_retorno', 'obs_retorno']) if (f.elements[k]) f.elements[k].value = s[k] || '';
+  for (const k of ['solicitante', 'secao', 'motorista', 'motorista_idt', 'apresentacao', 'destino', 'missao', 'obs', 'km_saida', 'obs_saida', 'km_retorno', 'obs_retorno']) if (f.elements[k]) f.elements[k].value = s[k] || '';
   f.saida.value = horaIso(s.saida); f.previsao.value = horaIso(prev);
   if (comRetorno) f.retorno.value = horaIso(s.retorno);
   const achar = (nome) => dados.usuarios.find((u) => u.nome === nome.trim());
@@ -425,7 +433,7 @@ function formSaida(vt = '', id) {
     const erro = (m) => { $('#e').textContent = m; $('#e').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!adm() && !(saida >= Date.now() + 24 * H)) return erro('O pedido precisa de pelo menos 24 horas de antecedência. Para sair antes disso, fale direto com a Fiscalização Administrativa.');
     b.disabled = true;
-    try { const r = await api('/api/saida', { ...d, id, saida, previsao: +new Date(d.previsao), retorno: d.retorno ? +new Date(d.retorno) : null });
+    try { const r = await api('/api/saida', { ...d, check: lerCheck(f), id, saida, previsao: +new Date(d.previsao), retorno: d.retorno ? +new Date(d.retorno) : null });
       await carregar();
       if (r.status === 'pendente') { aba = 'pedidos'; tela(); if (!id) avisar('Pedido enviado! Agora ele está em aprovação com a Fiscalização. A resposta aparece aqui em Meus pedidos.'); }
       else ficha(r.id);
@@ -442,6 +450,7 @@ function cartao(s, quem = true) {
   const b = [];
   if (adm() && s.status === 'pendente' && aberta) b.push(`<button class="verde" onclick="aprovar(${s.id})">Aprovar</button>`, `<button class="sec verm" onclick="recusar(${s.id})">Recusar</button>`);
   if (s.status !== 'pendente' && !s.cancelado) b.push(`<button class="sec" onclick="ficha(${s.id})">Ficha</button>`);
+  if ((adm() || meu) && aberta && s.status === 'aprovada' && !s.partida) b.push(`<button onclick="formPartida(${s.id})">Checklist de saída</button>`);
   if ((adm() || meu) && aberta && s.status !== 'pendente' && s.saida <= dados.agora) b.push(`<button onclick="formRetorno(${s.id})">Registrar retorno</button>`);
   if ((adm() && aberta) || (meu && s.status === 'pendente' && aberta)) b.push(`<button class="sec" onclick="formSaida('${s.viatura}',${s.id})">Editar</button>`);
   if ((adm() || meu) && aberta && s.saida > dados.agora) b.push(`<button class="sec verm" onclick="cancelar(${s.id})">Cancelar</button>`);
@@ -449,7 +458,7 @@ function cartao(s, quem = true) {
     <div class="lin1"><b>${esc(nomeVt(s.viatura))}</b><span class="chip" style="--c:${cor(c)}">${t}</span></div>
     ${quem ? `<div>${esc(s.solicitante)}${s.secao ? ` · ${esc(s.secao)}` : ''} <span class="fraco">· motorista ${esc(s.motorista)}</span></div>` : ''}
     <div><b>${esc(s.destino)}</b> <span class="fraco">· ${esc(s.missao)}</span></div>
-    <small class="fraco">Sai ${fmt(s.saida)} · ${s.retorno ? `voltou ${fmt(s.retorno)}` : `volta ${fmt(s.previsao)}`}</small>
+    <small class="fraco">Sai ${fmt(s.saida)} · ${s.retorno ? `voltou ${fmt(s.retorno)}` : `volta ${fmt(s.previsao)}`}${s.km_saida ? ` · saiu com ${esc(s.km_saida)} km${s.comb_saida ? `, tanque ${esc(s.comb_saida)}` : ''}` : ''}${kmRod(s) !== '' ? ` · rodou ${kmRod(s)} km` : ''}</small>
     ${s.status === 'recusada' && s.motivo_recusa ? `<div class="nota">Motivo: ${esc(s.motivo_recusa)}</div>` : ''}
     ${b.length ? `<div class="botoes">${b.join('')}</div>` : ''}</div></div>`;
 }
@@ -460,11 +469,25 @@ function meusPedidos() {
   ${l.map((s) => cartao(s, false)).join('') || '<div class="vazio">Você ainda não pediu nenhuma viatura.<br>Toque em <b>Pedir viatura</b> para fazer o primeiro pedido.</div>'}`;
 }
 
+function formPartida(id) {
+  const s = dados.saidas.find((x) => x.id === id), v = vtDe(s.viatura), ult = v ? kmAtual(v, dados.saidas) : 0;
+  dlg.innerHTML = `<h1>Checklist de saída</h1><p class="fraco">${esc(nomeVt(s.viatura))} · ${esc(s.motorista)} → ${esc(s.destino)}<br>Confira a viatura antes de sair.</p>
+    <form id="fpa"><div class="linha"><div><label>Km no painel</label><input name="km_saida" inputmode="numeric" placeholder="${ult ? `Último anotado: ${ult}` : ''}" required></div>
+      <div><label>Combustível</label>${selComb('comb_saida')}</div></div>
+    ${dados.checklist.length ? `<label>Marque o que está ok</label><div class="marcas col">${marcar()}</div>` : ''}
+    <label>Observações da saída (avaria, item com problema)</label><textarea name="obs_saida" rows="2"></textarea>
+    <p class="erro" id="epa"></p><div class="acoes"><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Confirmar saída</button></div></form>`;
+  const f = $('#fpa');
+  f.onsubmit = async (ev) => { ev.preventDefault();
+    try { await api('/api/partida', { ...Object.fromEntries(new FormData(f)), id, check: lerCheck(f) }); await carregar(); dlg.close(); tela(false); avisar('Saída conferida. Boa missão!'); }
+    catch (e) { $('#epa').textContent = e.message; } };
+  dlg.open || dlg.showModal();
+}
 function formRetorno(id) {
   const s = dados.saidas.find((x) => x.id === id);
   dlg.innerHTML = `<h1>Registrar retorno</h1><p class="fraco">${esc(nomeVt(s.viatura))} · ${esc(s.motorista)} → ${esc(s.destino)}<br>Saiu ${fmt(s.saida)}${s.km_saida ? ` com ${esc(s.km_saida)} km` : ''}</p>
     <form id="fr"><div class="linha"><div><label>Data e hora do retorno</label><input type="datetime-local" name="retorno" value="${horaIso(Date.now())}" required></div>
-      <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric"></div></div>
+      <div><label>Km no retorno</label><input name="km_retorno" inputmode="numeric" required></div><div><label>Combustível</label>${selComb('comb_retorno')}</div></div>
     <label>Alterações (avaria, abastecimento, ocorrência)</label><textarea name="obs_retorno" rows="3" placeholder="Sem alterações"></textarea>
     <p class="erro" id="er"></p><div class="acoes"><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Registrar retorno</button></div></form>`;
   $('#fr').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
@@ -502,10 +525,14 @@ function ficha(id) {
       ${lin('Motorista', s.motorista)}${lin('Identidade do motorista', s.motorista_idt)}
       ${lin('Local de apresentação', s.apresentacao)}${lin('Data e hora da saída', fmt(s.saida))}
       ${lin('Destino', s.destino)}${lin('Missão / finalidade', s.missao)}${lin('Passageiros, carga, observações', s.obs)}
-      ${lin('Previsão de retorno', fmt(s.previsao))}${lin('Km na saída', s.km_saida)}
+      ${lin('Previsão de retorno', fmt(s.previsao))}
+      <tr><td class="sec" colspan="2">CONFERÊNCIA NA SAÍDA</td></tr>
+      ${lin('Km na saída', s.km_saida)}${lin('Combustível na saída', s.comb_saida)}
+      ${(s.partida || Object.keys(s.check || {}).length ? Object.entries(s.check || {}).map(([k, ok]) => lin(k, ok ? 'OK' : 'COM PROBLEMA')) : dados.checklist.map((k) => lin(k, '(   ) OK     (   ) Com problema'))).join('')}
+      ${lin('Observações da saída', s.obs_saida)}
       <tr><td class="sec" colspan="2">RETORNO</td></tr>
-      ${lin('Data e hora do retorno', fmt(s.retorno))}${lin('Km no retorno', s.km_retorno)}
-      ${lin('Km rodados', s.km_retorno && s.km_saida ? `${s.km_retorno - s.km_saida} km` : '')}
+      ${lin('Data e hora do retorno', fmt(s.retorno))}${lin('Km no retorno', s.km_retorno)}${lin('Combustível no retorno', s.comb_retorno)}
+      ${lin('Km rodados', kmRod(s) !== '' ? `${kmRod(s)} km` : '')}
       ${lin('Alterações', s.obs_retorno)}
       ${s.cancelado ? lin('Cancelada em', fmt(s.cancelado)) : ''}</table>
     ${assin.length ? `<div class="assin" style="--n:${assin.length}">${assin.map((a) => `<div>${esc(a)}</div>`).join('')}</div>` : ''}
@@ -516,12 +543,12 @@ function ficha(id) {
 
 // Histórico: tudo o que saiu, com busca por qualquer dado
 function historico() {
-  return `<div class="topo noprint"><div><h1>Histórico</h1><span class="fraco">Toque numa linha para abrir a ficha.</span></div>
+  return `<div class="topo noprint"><div><h1>Histórico</h1><span class="fraco">Toque numa linha para abrir a ficha. <b id="totkm"></b></span></div>
     <button class="sec" onclick="print()">Imprimir lista</button></div>
   <div class="filtros noprint"><input id="q" placeholder="Buscar motorista, destino, missão, quem pediu…" oninput="filtrar()">
     <select id="fv" onchange="filtrar()"><option value="">Todas as viaturas</option>${dados.viaturas.map((v) => `<option value="${v.id}">${esc(nomeVt(v.id))}</option>`).join('')}</select>
     <input type="date" id="de" onchange="filtrar()" title="De"><input type="date" id="ate" onchange="filtrar()" title="Até"></div>
-  <div class="quadro"><table><thead><tr><th>Nº</th><th>Viatura</th><th>Motorista</th><th>Destino / missão</th><th>Saída</th><th>Retorno</th><th>Situação</th></tr></thead><tbody id="lista"></tbody></table></div>`;
+  <div class="quadro"><table><thead><tr><th>Nº</th><th>Viatura</th><th>Motorista</th><th>Destino / missão</th><th>Saída</th><th>Retorno</th><th>Km rodados</th><th>Situação</th></tr></thead><tbody id="lista"></tbody></table></div>`;
 }
 const sem = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function filtrar() {
@@ -529,11 +556,12 @@ function filtrar() {
   const de = $('#de').value ? +new Date($('#de').value + 'T00:00') : 0, ate = $('#ate').value ? +new Date($('#ate').value + 'T23:59') : Infinity;
   const texto = (s) => sem([nomeVt(s.viatura), s.motorista, s.motorista_idt, s.solicitante, s.secao, s.destino, s.missao, s.obs, s.apresentacao, s.obs_retorno].join(' '));
   const lista = dados.saidas.filter((s) => (!fv || s.viatura === fv) && s.saida >= de && s.saida <= ate && (!q || texto(s).includes(q)));
+  const tot = lista.reduce((t, s) => t + (+kmRod(s) || 0), 0); $('#totkm').textContent = tot ? `${tot} km rodados nas saídas da lista.` : '';
   $('#lista').innerHTML = lista.map((s) => { const [t, c] = estado(s);
     return `<tr onclick="ficha(${s.id})"><td>${numero(s)}</td><td>${esc(nomeVt(s.viatura))}</td><td>${esc(s.motorista)}<br><small class="fraco">pedido por ${esc(s.solicitante)}</small></td>
-      <td><b>${esc(s.destino)}</b><br><small class="fraco">${esc(s.missao)}</small></td><td>${fmt(s.saida)}</td><td>${s.retorno ? fmt(s.retorno) : `<small class="fraco">prev. ${fmt(s.previsao)}</small>`}</td>
+      <td><b>${esc(s.destino)}</b><br><small class="fraco">${esc(s.missao)}</small></td><td>${fmt(s.saida)}</td><td>${s.retorno ? fmt(s.retorno) : `<small class="fraco">prev. ${fmt(s.previsao)}</small>`}</td><td>${kmRod(s) !== '' ? `${kmRod(s)} km` : ''}</td>
       <td><span class="chip" style="--c:${cor(c)}">${t}</span>${adm() ? ` <button class="sec mini verm" onclick="event.stopPropagation();excluirSaida(${s.id})">Excluir</button>` : ''}</td></tr>`; }).join('')
-    || '<tr><td colspan="7" class="fraco" style="text-align:center">Nenhuma saída encontrada.</td></tr>';
+    || '<tr><td colspan="8" class="fraco" style="text-align:center">Nenhuma saída encontrada.</td></tr>';
 }
 
 // Meu perfil: tudo pode ser mudado pela própria pessoa
@@ -544,7 +572,7 @@ function perfil() {
   <div class="card"><h2 style="margin-top:0">Trocar minha senha</h2><form id="fs">
     <label>Senha atual</label><input type="password" name="atual" autocomplete="current-password" required>
     <div class="linha"><div><label>Nova senha</label><input type="password" name="nova" autocomplete="new-password" required></div>
-      <div><label>Repita a nova senha</label><input type="password" name="nova2" autocomplete="new-password" required></div></div>
+      <div><label>Repita a nova senha</label><input type="password" name="nova2" autocomplete="new-password" required></div></div><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>
     <p class="erro" id="es"></p><div class="acoes"><span></span><button>Trocar senha</button></div></form></div>
   <div class="card acoes" style="margin-top:0"><button class="sec" onclick="mostrarDicas()">Mostrar as dicas de novo</button></div></div>`;
 }
@@ -565,7 +593,7 @@ function entrarAdm() {
   dlg.innerHTML = `<h1>${nova ? 'Criar a senha do administrador' : 'Entrar como administrador'}</h1>
     <p class="fraco">${nova ? 'Ainda não há senha. Quem souber a senha criada agora poderá aprovar pedidos e mudar viaturas, fotos, pessoas e a folha de impressão.' : 'Para a Fiscalização Administrativa: aprovar pedidos e cuidar das viaturas e das pessoas.'}</p>
     <form id="fa"><label>Senha do administrador</label><input type="password" name="senha" autocomplete="${nova ? 'new-password' : 'current-password'}" required autofocus>
-    ${nova ? '<label>Repita a senha</label><input type="password" name="senha2" autocomplete="new-password" required>' : ''}
+    ${nova ? '<label>Repita a senha</label><input type="password" name="senha2" autocomplete="new-password" required><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>' : ''}
     <p class="erro" id="ea"></p><div class="acoes"><button type="button" class="sec" onclick="dlg.close()">Cancelar</button><button>Entrar</button></div></form>`;
   $('#fa').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
     if (nova && d.senha !== d.senha2) return void ($('#ea').textContent = 'As duas senhas não estão iguais.');
@@ -584,7 +612,8 @@ function painel() {
   <div class="resumo"><button onclick="sub='pedidos';tela(false)"><b style="color:var(--laranja)">${pend.length}</b><span>Esperando aprovação</span></button>
     <button onclick="sub='pedidos';tela(false)"><b style="color:var(--verm)">${rua.length}</b><span>Na rua agora</span></button>
     <button onclick="sub='pedidos';tela(false)"><b style="color:var(--info)">${prox.length}</b><span>Saídas aprovadas</span></button>
-    <button onclick="sub='viaturas';tela(false)"><b>${ativas().filter((v) => !v.disponivel).length}</b><span>Viaturas paradas</span></button></div>
+    <button onclick="sub='viaturas';tela(false)"><b>${ativas().filter((v) => !v.disponivel).length}</b><span>Viaturas paradas</span></button>
+    <button onclick="sub='pedidos';tela(false)"><b style="color:var(--verm)">${avisos().length}</b><span>Avisos de manutenção</span></button></div>
   <div class="abas">${subs.map(([k, t]) => `<button class="${sub === k ? '' : 'sec'}" onclick="sub='${k}';tela(false)">${t}</button>`).join('')}</div>`;
   if (sub === 'viaturas') return topo + dica('p-vt', 'Toque numa viatura para <b>trocar as fotos</b>, mudar o nome, deixar indisponível ou excluir.')
     + cartoes(ativas().map((v) => [v, situacao(v)]), '<button class="vt nova" onclick="editarViatura()"><div class="mais">+</div><div class="nome">Nova viatura</div></button>');
@@ -594,6 +623,8 @@ function painel() {
   if (sub === 'ajustes') return topo + ajustes();
   return topo + dica('p-ped', 'Os pedidos novos chegam aqui. Confira e toque em <b>Aprovar</b> ou <b>Recusar</b>. Quem pediu vê a resposta na hora, em Meus pedidos.')
     + ('Notification' in window && Notification.permission === 'default' ? '<div class="dica"><span>🔔</span><div>Quer um aviso no computador quando chegar pedido novo?</div><button type="button" class="mini" onclick="Notification.requestPermission().then(()=>tela(false))">Ativar avisos</button></div>' : '')
+    + (avisos().length ? `<h2>Manutenção</h2>${[...new Set(avisos().map((a) => a.v))].map((v) => `<div class="pedido"><img src="${fotoSrc(v)}" alt=""><div>
+      <div class="lin1"><b>${esc(nomeVt(v.id))}</b></div>${linhasAviso(v)}<div class="botoes"><button class="sec" onclick="editarViatura('${v.id}')">Editar viatura</button></div></div></div>`).join('')}` : '')
     + `<div class="topo" style="margin-bottom:6px"><h2>Esperando aprovação</h2><button class="sec mini" onclick="formSaida()">+ Registrar saída direto</button></div>
     ${pend.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhum pedido esperando. Tudo em dia.</div>'}
     <h2>Na rua agora</h2>${rua.map((s) => cartao(s)).join('') || '<div class="vazio">Nenhuma viatura na rua.</div>'}
@@ -610,8 +641,11 @@ function ajustes() {
   return `<div class="card"><h2 style="margin-top:0">Senha de primeiro acesso</h2><p class="fraco nota">É a senha que a pessoa usa só para criar a conta. Hoje: <b>${esc(dados.codigo)}</b>.</p>
     <form id="fcod" class="linha"><input name="codigo" value="${esc(dados.codigo)}" required style="margin:0"><button style="flex:0 0 auto">Salvar</button></form></div>
   <div class="card"><h2 style="margin-top:0">Senha do administrador</h2><form id="fs"><div class="linha"><div><label>Nova senha</label><input type="password" name="senha" autocomplete="new-password" required></div>
-    <div><label>Repita a nova senha</label><input type="password" name="senha2" autocomplete="new-password" required></div></div>
+    <div><label>Repita a nova senha</label><input type="password" name="senha2" autocomplete="new-password" required></div></div><p class="nota fraco">Pelo menos 8 caracteres, com letras e números.</p>
     <p class="erro" id="es"></p><div class="acoes"><span></span><button>Trocar senha</button></div></form></div>
+  <div class="card"><h2 style="margin-top:0">Checklist de saída</h2><p class="fraco nota">O motorista marca cada item antes de sair. Um item em cada linha. Deixe vazio para não pedir checklist.</p>
+    <form id="fck"><textarea name="checklist" rows="5">${esc(dados.checklist.join('\n'))}</textarea>
+    <div class="acoes"><button type="button" class="sec" id="padraoC">Voltar ao padrão</button><button>Salvar checklist</button></div></form></div>
   <div class="card"><h2 style="margin-top:0">Folha de impressão (ficha da viatura)</h2><form id="fc">
     <label>Cabeçalho (uma linha em cada linha)</label><textarea name="cab" rows="3">${esc(c.cab)}</textarea>
     <label>Título da folha</label><input name="titulo" value="${esc(c.titulo)}">
@@ -633,6 +667,8 @@ function ligarPainel() {
   fc.onsubmit = async (ev) => { ev.preventDefault(); try { await salvarF(); avisar('Folha de impressão salva.'); } catch (e) { $('#ec').textContent = e.message; } };
   $('#verF').onclick = async () => { const s = dados.saidas[0]; if (!s) return avisar('Registre uma saída para ver a folha.');
     try { await salvarF(); ficha(s.id); } catch (e) { $('#ec').textContent = e.message; } };
+  $('#fck').onsubmit = async (ev) => { ev.preventDefault(); try { await api('/api/config', { checklist: ev.target.checklist.value }); await carregar(); tela(false); avisar('Checklist salvo.'); } catch (e) { avisar(e.message); } };
+  $('#padraoC').onclick = () => { $('#fck').checklist.value = CHECKLIST_PADRAO.join('\n'); };
   $('#padraoF').onclick = () => { for (const k in FICHA) fc.elements[k].value = FICHA[k]; };
   $('#fcod').onsubmit = async (ev) => { ev.preventDefault(); try { await api('/api/config', { codigo: ev.target.codigo.value }); await carregar(); tela(false); avisar('Senha de primeiro acesso salva.'); } catch (e) { avisar(e.message); } };
   $('#fs').onsubmit = async (ev) => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
@@ -680,6 +716,10 @@ function editarViatura(id) {
       `<label class="chave"><input type="checkbox" name="i_${k}" ${v.itens?.[k] ? 'checked' : ''}> ${t}</label>`).join('')}</div>
     <div class="linha4"><div><label>Câmbio</label><select name="i_cambio">${['', 'Manual', 'Automático'].map((c) => `<option value="${c}" ${c === (v.itens?.cambio || '') ? 'selected' : ''}>${c || '—'}</option>`).join('')}</select></div>
       ${[['malas', 'Malas'], ['portas', 'Portas'], ['pessoas', 'Pessoas']].map(([k, t]) => `<div><label>${t}</label><input type="number" min="0" max="99" name="i_${k}" value="${v.itens?.[k] || ''}"></div>`).join('')}</div>
+    <h2>Manutenção</h2><p class="nota fraco">${id ? `Km atual: <b>${kmAtual(v, dados.saidas) || '—'}</b> (o maior km anotado). ` : ''}A Fiscalização recebe aviso quando a revisão ou o licenciamento estiverem perto de vencer.</p>${id ? linhasAviso(v) : ''}
+    <div class="linha"><div><label>Revisão a cada (km)</label><input type="number" min="0" name="rev_cada" value="${v.rev_cada || ''}" placeholder="Ex.: 10000"></div>
+      <div><label>Km da última revisão</label><input type="number" min="0" name="rev_km" value="${v.rev_km || ''}"></div>
+      <div><label>Licenciamento vence em</label><input type="date" name="lic_venc" value="${esc(v.lic_venc || '')}"></div></div>
     <h2>Situação</h2><label class="chave"><input type="checkbox" name="disponivel" ${v.disponivel ? 'checked' : ''}> Disponível para pedidos</label>
     <div id="mot"><label>Por que está parada?</label><input name="motivo" value="${esc(v.motivo || '')}" placeholder="Ex.: Em manutenção, troca de pneus"></div>
     <p class="erro" id="em"></p>
