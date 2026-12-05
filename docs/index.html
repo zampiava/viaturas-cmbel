@@ -97,7 +97,7 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .palco{background:#fff;border-radius:14px;height:190px;display:grid;place-items:center;overflow:hidden;margin:8px 0 6px}
 .palco img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.vt.off .palco img{filter:grayscale(1);opacity:.5}
 .titulo{text-align:center;margin:8px 0 4px}.titulo h1{font-size:26px}
-.frota{position:relative;margin:0 -20px}.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - 168px) 20px;gap:0}.trilho::-webkit-scrollbar{display:none}
+.frota{position:relative;margin:0 -20px}.trilho{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - 168px) 20px;gap:0}.trilho::-webkit-scrollbar{display:none}
 .trilho .vt{flex:0 0 320px;margin:0 8px;scroll-snap-align:center;background:#fff;color:#1d1d1f;border:1px solid #e3e3e3;box-shadow:0 4px 14px #0000000f;text-align:center;align-items:center;padding:26px 22px 20px;transform:scale(.9);opacity:.6;transition:transform .35s,opacity .35s}
 .trilho .vt.frente{transform:scale(1);opacity:1;border-color:var(--azul);box-shadow:0 10px 30px #0d3b2226}.trilho .palco{width:100%;height:200px;background:none;margin:14px 0 4px}
 .trilho .vt .nome{color:#0d3b22;font-size:20px}.trilho .cat{color:#555;text-transform:none;font-size:15px}.trilho .vt.off .nome{color:#999}
@@ -133,8 +133,8 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796475853"></script>
-<script src="rotas.js?v=1796475853"></script><script src="demo-api.js?v=1796475853"></script><script>
+<script src="regras.js?v=1796475956"></script>
+<script src="rotas.js?v=1796475956"></script><script src="demo-api.js?v=1796475956"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -151,8 +151,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796475853'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796475853'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796475853'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796475853'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796475853'], sedan: ['Sedã', 'versa.jpg?v=1796475853'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796475956'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796475956'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796475956'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796475956'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796475956'], sedan: ['Sedã', 'versa.jpg?v=1796475956'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
