@@ -93,6 +93,14 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
 .busca label{color:#ffffffc0}.busca input{margin:6px 0 0;background:#fff;color:#1d1d1f}.busca button{height:48px;background:#fff;color:var(--eb)}
 .periodo{background:var(--claro);border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .periodo b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.03em}.periodo button{background:none;color:var(--txt);text-decoration:underline;padding:4px}
+/* Filtros por categoria e passos estilo locadora */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chips button{background:var(--painel);color:var(--txt);border:1px solid var(--borda);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:none}
+.chips button.on{background:var(--eb);border-color:var(--eb);color:#fff}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.passos div{background:var(--painel);border-radius:16px;padding:14px 16px;box-shadow:var(--sombra)}
+.passos b{display:block;font-size:15px;margin-bottom:2px}
+.passos span{font-size:14px;color:var(--fraco)}
 /* Fotos em palco branco (com PNG sem fundo, só a viatura aparece) e carrossel da frota */
 .palco{background:#fff;border-radius:14px;height:190px;display:grid;place-items:center;overflow:hidden;margin:8px 0 6px}
 .palco img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.vt.off .palco img{filter:grayscale(1);opacity:.5}
@@ -125,20 +133,20 @@ button.verde{background:var(--verde)}button.vermelho{background:var(--verm)}
   .topo{align-items:stretch;flex-direction:column}.topo>button,.topo .lado{width:100%}.topo .lado button{flex:1}
   .acoes{flex-direction:column-reverse;align-items:stretch}.acoes>span{flex-direction:column-reverse}.acoes button{width:100%;padding:14px}
   dialog{padding:20px;width:calc(100% - 24px);max-height:90vh}.tira img,dialog .foto{height:220px}
-  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
+  .pedido{grid-template-columns:1fr}.busca{grid-template-columns:1fr}.linha4{grid-template-columns:1fr 1fr}.passos{grid-template-columns:1fr}.frota{margin:0 -14px}.trilho .vt{padding:0 60px}.trilho .palco{height:170px}.frota .seta{top:103px;width:42px;height:42px;font-size:24px}.frota .seta.esq{left:6px}.frota .seta.dir{right:6px}.pedido>img{width:100%;height:140px}.adm-link{margin-top:80px}
   .abas{max-width:none}.marca small{display:none}.filtros{grid-template-columns:1fr 1fr}.filtros>:first-child{grid-column:1/-1}.ficha{padding:16px}.ficha .cab{grid-template-columns:48px 1fr}.ficha .num{grid-column:1/-1;text-align:center}}
 @media print{@page{size:A4 portrait;margin:12mm}header,footer,.noprint,.faixa{display:none!important}body{background:#fff!important;color:#000}main{max-width:none;padding:0}
   .ficha{box-shadow:none;padding:0;max-width:none}.quadro{box-shadow:none}.quadro th,.quadro td{border:1px solid #000;color:#000;font-size:11px;padding:4px}}
 </style>
 </head>
-<body><div class="faixa">Demonstração · dados só neste aparelho · senha de primeiro acesso: 123</div>
+<body><div class="faixa">Demonstração · dados só neste aparelho</div>
 <header class="noprint"><span id="heu"></span><div class="marca"><img src="img/brasao.png" alt="Brasão do CMBEL"><div><b>Viaturas CMBEL</b><small>Colégio Militar de Belém</small></div></div><span id="hadm"></span></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <dialog id="zoom"></dialog>
 <footer class="noprint"><button onclick="creditos()">Made in Zampiva</button></footer>
-<script src="regras.js?v=1796480322"></script>
-<script src="rotas.js?v=1796480322"></script><script src="demo-api.js?v=1796480322"></script><script>
+<script src="regras.js?v=1796481197"></script>
+<script src="rotas.js?v=1796481197"></script><script src="demo-api.js?v=1796481197"></script><script>
 const $ = (s) => document.querySelector(s), app = $('#app'), dlg = $('#dlg'), zoom = $('#zoom');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -155,8 +163,8 @@ const fmt = (ms) => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', 
 const hm = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const horaIso = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 const H = 36e5, numero = (s) => `${String(s.id).padStart(4, '0')}/${new Date(s.saida).getFullYear()}`;
-const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796480322'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796480322'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796480322'],
-  caminhao: ['Caminhão', '5ton.jpg?v=1796480322'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796480322'], sedan: ['Sedã', 'versa.jpg?v=1796480322'] };
+const TIPOS = { onibus: ['Ônibus', 'onibus.jpg?v=1796481197'], ambulancia: ['Ambulância', 'ambulancia.jpg?v=1796481197'], doblo: ['Doblò / utilitário', 'doblo.jpg?v=1796481197'],
+  caminhao: ['Caminhão', '5ton.jpg?v=1796481197'], van: ['Mini-van (Spin)', 'spin.jpg?v=1796481197'], sedan: ['Sedã', 'versa.jpg?v=1796481197'] };
 const POSTOS = ['Gen', 'Cel', 'TC', 'Maj', 'Cap', '1º Ten', '2º Ten', 'Asp Of', 'ST', '1º Sgt', '2º Sgt', '3º Sgt', 'Cb', 'Sd', 'Servidor civil'];
 const FICHA = { cab: 'MINISTÉRIO DA DEFESA\nEXÉRCITO BRASILEIRO\nCOLÉGIO MILITAR DE BELÉM', titulo: 'FICHA DE SAÍDA DE VIATURA',
   assin: 'Motorista\nSolicitante\nFiscal Administrativo', rodape: '' };
@@ -175,6 +183,7 @@ function itens(v) {
 }
 const cor = (c) => `var(--${c === 'livre' ? 'verde' : c === 'agend' ? 'laranja' : c === 'aprov' ? 'info' : c ? 'verm' : 'fraco'})`;
 let busca = null, semSenhaAdm = false, dados = null, aba = 'garagem', sub = 'pedidos', modo = 'entrar', rascunho = {}, ultimoPend = null;
+let filtroTipo = '', soLivres = false; // filtros da garagem, estilo Localiza
 const adm = () => !!dados?.admin, eu = () => dados?.eu;
 const ativas = () => dados.viaturas.filter((v) => !v.excluida);
 const vtDe = (id) => dados.viaturas.find((v) => v.id === id);
@@ -328,7 +337,9 @@ function situacao(v) {
 function cartoes(lista, nova, carrossel) { // admin: editar; usuário: pedir. Foto e "Ver detalhes" abrem fotos e reservas.
   const g = `${lista.map(([v, s]) => { const nome = `<div class="nome">${esc(v.nome)}</div>
     <div class="cat">${esc((TIPOS[v.tipo] || TIPOS.sedan)[0])}${v.placa ? ` · ${esc(v.placa)}` : ''}${!carrossel && v.fotos?.length > 1 ? ` · ${v.fotos.length} fotos` : ''}</div>`;
+    const selo = s.cls === 'livre' ? 'Disponível agora' : s.cls === 'agend' ? 'Disponível · reservada em breve' : s.cls === 'missao' || s.cls === 'ocupada' ? 'Em missão' : v.disponivel ? s.txt : 'Indisponível';
     return `<div class="vt ${v.disponivel ? '' : 'off'}" data-id="${v.id}">${carrossel ? '' : nome}
+    <span class="chip" style="--c:${cor(s.cls === 'livre' ? 'livre' : s.cls)};align-self:flex-start;margin-bottom:6px">${esc(selo)}</span>
     <div class="palco"><img src="${fotoSrc(v)}" alt="" onclick="detalhe('${v.id}')"></div>
     ${carrossel && fotosDe(v).length > 1 ? `<div class="fpts">${fotosDe(v).map((f, i) => `<i class="${i ? '' : 'on'}" onclick="verFoto(this,'${esc(f)}')"></i>`).join('')}</div>` : ''}${carrossel ? nome : ''}
     <div class="st ${s.cls}"><i></i>${esc(s.txt)}</div>${s.s && s.cls === 'missao' ? `<div class="sub">${esc(s.s.motorista)} → ${esc(s.s.destino)}</div>` : ''}${adm() ? linhasAviso(v) : ''}
@@ -367,14 +378,17 @@ function buscar(ev) {
 const ordem = ([v, s]) => !v.disponivel ? 3 : ['missao', 'ocupada'].includes(s.cls) ? 1 : s.cls === 'agend' ? 2 : 0;
 function garagem() {
   const sits = ativas().map((v) => [v, busca ? livreEm(v) : situacao(v)]).sort((a, b) => ordem(a) - ordem(b)), conta = (f) => sits.filter(f).length;
+  const lista = sits.filter(([v, s]) => (!filtroTipo || v.tipo === filtroTipo) && (!soLivres || (v.disponivel && !['missao', 'ocupada', ''].includes(s.cls))));
   const a = busca?.a ?? Math.ceil((dados.agora + 24 * H) / H) * H, b = busca?.b ?? a + 2 * H;
   return `${eu() && !adm() ? dica('garagem', '<b>Para pedir uma viatura:</b> diga quando sai e quando volta, veja as livres e toque em <b>Sair com esta viatura</b>. A Fiscalização aprova e você acompanha em <b>Meus pedidos</b>.') : ''}
-  <form class="busca" onsubmit="buscar(event)"><div><label>Quando sai?</label><input type="datetime-local" name="a" value="${horaIso(a)}" required></div>
-    <div><label>Quando volta?</label><input type="datetime-local" name="b" value="${horaIso(b)}" required></div><button>Ver viaturas livres</button></form>
+  <form class="busca" onsubmit="buscar(event)"><div><label>Retirada · quando sai?</label><input type="datetime-local" name="a" value="${horaIso(a)}" required></div>
+    <div><label>Devolução · quando volta?</label><input type="datetime-local" name="b" value="${horaIso(b)}" required></div><button>Ver viaturas livres</button></form>
   ${busca ? `<div class="periodo"><div><b>Viaturas para esse horário</b>${fmt(busca.a)} → ${fmt(busca.b)}</div><button onclick="busca=null;tela(false)">Ver situação de agora</button></div>`
     : `<div class="titulo"><h1>Conheça a nossa frota</h1><p class="fraco">${conta(([v, s]) => v.disponivel && s.cls !== 'missao')} de ${sits.length} viaturas disponíveis agora</p></div>`}
   ${adm() ? '<div class="topo"><h2 style="margin:0">Viaturas</h2><button class="sec" onclick="formSaida()">Registrar saída direto</button></div>' : ''}
-  ${cartoes(sits, '', true)}`;
+  <div class="chips">${[['', 'Todas'], ...Object.entries(TIPOS)].map(([k, [n]]) => `<button type="button" class="${filtroTipo === k ? 'on' : ''}" onclick="filtroTipo='${k}';tela(false)">${n}</button>`).join('')}<button type="button" class="${soLivres ? 'on' : ''}" onclick="soLivres=!soLivres;tela(false)">✓ Só disponíveis</button></div>
+  ${busca ? '' : `<div class="passos"><div><b>1 · Escolha</b><span>Diga quando sai e quando volta e veja as viaturas livres.</span></div><div><b>2 · Peça</b><span>Toque em “Sair com esta viatura” e preencha destino e missão.</span></div><div><b>3 · Acompanhe</b><span>A Fiscalização aprova e você acompanha em Meus pedidos.</span></div></div>`}
+  ${lista.length ? cartoes(lista, '', true) : '<div class="vazio">Nenhuma viatura nessa categoria agora.<br>Toque em <b>Todas</b> para ver a frota completa.</div>'}`;
 }
 
 function detalhe(id) {
