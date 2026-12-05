@@ -158,7 +158,7 @@ function detalhe(id) {
 // Saída: quem pede, quem dirige, onde pega, para onde vai, para quê, quando sai e quando volta
 function formSaida(vt = '', id) {
   dlg.close();
-  const s = id ? dados.saidas.find((x) => x.id === id) : { viatura: vt, saida: Math.ceil(Date.now() / 9e5) * 9e5 };
+  const s = id ? dados.saidas.find((x) => x.id === id) : { viatura: vt, saida: Math.floor(Date.now() / 6e4) * 6e4 };
   const prev = s.previsao ?? s.saida + 2 * H;
   const livres = dados.viaturas.filter((v) => v.disponivel);
   app.innerHTML = `<div class="card"><h1>${id ? `Editar saída nº ${numero(s)}` : 'Registrar saída'}</h1>
