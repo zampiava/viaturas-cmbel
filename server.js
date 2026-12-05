@@ -22,12 +22,12 @@ gravar();
 // Senhas guardadas só como hash (scrypt).
 const hash = (s, sal = crypto.randomBytes(16).toString('hex')) => `${sal}:${crypto.scryptSync(String(s ?? ''), sal, 32).toString('hex')}`;
 const confere = (s, h) => !!h && crypto.timingSafeEqual(Buffer.from(hash(s, h.split(':')[0])), Buffer.from(h));
-// Fotos novas chegam como JPEG em base64 e viram arquivos em data/fotos; as que já existem ficam como estão.
+// Fotos novas chegam como JPEG ou PNG em base64 e viram arquivos em data/fotos; as que já existem ficam como estão.
 const fotos = (lista) => (Array.isArray(lista) ? lista : []).slice(0, 12).map((f) => {
-  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(f));
-  if (!m) return /^\/(img|fotos)\/[\w-]+\.jpg$/.test(f) ? f : null;
-  const nome = `${crypto.randomUUID()}.jpg`;
-  fs.writeFileSync(path.join(FOTOS, nome), Buffer.from(m[1], 'base64'));
+  const m = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(String(f)); // PNG: foto recortada, sem fundo
+  if (!m) return /^\/(img|fotos)\/[\w-]+\.(jpg|png)$/.test(f) ? f : null;
+  const nome = `${crypto.randomUUID()}.${m[1] === 'png' ? 'png' : 'jpg'}`;
+  fs.writeFileSync(path.join(FOTOS, nome), Buffer.from(m[2], 'base64'));
   return `/fotos/${nome}`;
 }).filter(Boolean);
 
